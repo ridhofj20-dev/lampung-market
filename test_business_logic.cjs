@@ -94,6 +94,59 @@ const searchJoko = publicVendors.filter(v =>
 );
 assert(searchJoko.length === 1 && searchJoko[0].ownerName === 'Pak Joko Santoso', 'Pencarian nama usaha/pemilik berfungsi akurat');
 
+// 5. Uji Ketersediaan Modul Spasial & Komponen Tugas Akhir
+const geoPath = path.join(__dirname, 'src', 'lib', 'geo.ts');
+const qrModalPath = path.join(__dirname, 'src', 'components', 'ui', 'VendorQrCodeModal.tsx');
+const verificationPagePath = path.join(__dirname, 'src', 'pages', 'PublicVerificationPage.tsx');
+
+assert(fs.existsSync(geoPath), 'Modul Analisis Spasial GIS (geo.ts) tersedia');
+assert(fs.existsSync(qrModalPath), 'Komponen QR Code Modal tersedia');
+assert(fs.existsSync(verificationPagePath), 'Halaman Verifikasi Publik untuk Satpol PP tersedia');
+
+// 6. Uji Formula Haversine (Great-Circle Distance)
+function haversine(lat1, lon1, lat2, lon2) {
+  const toRad = (angle) => (angle * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const phi1 = toRad(lat1);
+  const phi2 = toRad(lat2);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(phi1) * Math.cos(phi2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return 6371 * c; // km
+}
+
+// Jarak Tugu Adipura (-5.4262, 105.2588) ke PKOR Way Halim (-5.3888, 105.2785)
+const distanceKm = haversine(-5.4262, 105.2588, -5.3888, 105.2785);
+assert(distanceKm > 4.0 && distanceKm < 5.0, `Formula Haversine akurat (Jarak Adipura ke PKOR: ${distanceKm.toFixed(2)} km)`);
+
+// 7. Uji Algoritma Ray-Casting Point-in-Polygon (Geofencing)
+function pointInPolygon(point, polygon) {
+  const [lat, lng] = point;
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [xi, yi] = polygon[i];
+    const [xj, yj] = polygon[j];
+    const intersect =
+      yi > lng !== yj > lng && lat < ((xj - xi) * (lng - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+const zonaMerahAdipura = [
+  [-5.4230, 105.2570],
+  [-5.4230, 105.2605],
+  [-5.4285, 105.2605],
+  [-5.4285, 105.2570],
+];
+
+// Titik Bundaran Gajah (-5.4262, 105.2588) harus berada di dalam Zona Merah
+assert(pointInPolygon([-5.4262, 105.2588], zonaMerahAdipura), 'Ray-Casting mendeteksi titik Bundaran Gajah di Zona Merah');
+// Titik Luar (-5.3888, 105.2785) harus berada di luar Zona Merah
+assert(!pointInPolygon([-5.3888, 105.2785], zonaMerahAdipura), 'Ray-Casting menyatakan titik PKOR di luar Zona Merah');
+
 console.log(`\n=== HASIL PENGUJIAN: ${passedTests} LULUS, ${failedTests} GAGAL ===`);
 
 if (failedTests > 0) {

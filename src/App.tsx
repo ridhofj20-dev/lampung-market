@@ -7,6 +7,7 @@ import { KatalogPage } from '@/pages/KatalogPage';
 import { PublicMapPage } from '@/pages/PublicMapPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
+import { PublicVerificationPage } from '@/pages/PublicVerificationPage';
 
 // Admin Pages
 import { AdminDashboard } from '@/pages/admin/AdminDashboard';
@@ -69,6 +70,11 @@ export const App: React.FC = () => {
 
   if (path === '/register') {
     return <RegisterPage />;
+  }
+
+  // Verifikasi Publik & Pindai QR Code Lapak PKL
+  if (path.startsWith('/verifikasi/')) {
+    return <PublicVerificationPage />;
   }
 
   // Admin Routes (Wajib Login sebagai Admin)

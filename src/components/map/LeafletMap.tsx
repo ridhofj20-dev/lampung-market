@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Vendor } from '@/types';
-import { Loader2, MapPin, Compass, Maximize2, Minimize2 } from 'lucide-react';
+import { Loader2, MapPin, Compass, Maximize2, Minimize2, Layers, Navigation } from 'lucide-react';
+import { BANDAR_LAMPUNG_ZONES, Coordinates } from '@/lib/geo';
 
 interface LeafletMapProps {
   vendors: Vendor[];
@@ -8,6 +9,8 @@ interface LeafletMapProps {
   onSelectVendor?: (vendor: Vendor) => void;
   height?: string;
   interactive?: boolean;
+  userLocation?: Coordinates | null;
+  showZonesDefault?: boolean;
 }
 
 declare global {
@@ -55,13 +58,18 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
   onSelectVendor,
   height = '500px',
   interactive = true,
+  userLocation = null,
+  showZonesDefault = true,
 }) => {
   const containerWrapperRef = useRef<HTMLDivElement>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const markersLayerRef = useRef<any>(null);
+  const zonesLayerRef = useRef<any>(null);
+  const userMarkerRef = useRef<any>(null);
   const markerMapRef = useRef<Record<string, any>>({});
-  
+
+  const [showZones, setShowZones] = useState(showZonesDefault);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isLeafletReady, setIsLeafletReady] = useState<boolean>(() => {
     return typeof window !== 'undefined' && !!window.L;
@@ -169,7 +177,9 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
 
         osmLayer.addTo(map);
 
+        zonesLayerRef.current = L.layerGroup().addTo(map);
         markersLayerRef.current = L.layerGroup().addTo(map);
+        userMarkerRef.current = L.layerGroup().addTo(map);
         mapInstanceRef.current = map;
 
         setTimeout(() => {
@@ -196,8 +206,8 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
 
       const size = isSelected ? 42 : 32;
       const border = isSelected ? '3px solid #FFFFFF' : '2.5px solid #FFFFFF';
-      const shadow = isSelected 
-        ? `box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.95), 0 0 0 7px ${bg}, 0 6px 16px rgba(0, 0, 0, 0.4);` 
+      const shadow = isSelected
+        ? `box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.95), 0 0 0 7px ${bg}, 0 6px 16px rgba(0, 0, 0, 0.4);`
         : 'box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);';
 
       const html = `
@@ -289,6 +299,82 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
     };
   }, [isLeafletReady, vendors, interactive]);
 
+  // Sinkronisasi Layer Poligon Zonasi Pemkot
+  useEffect(() => {
+    if (!isLeafletReady || !mapInstanceRef.current || !zonesLayerRef.current) return;
+    const L = window.L;
+    const zonesLayer = zonesLayerRef.current;
+    zonesLayer.clearLayers();
+
+    if (!showZones) return;
+
+    BANDAR_LAMPUNG_ZONES.forEach((zone) => {
+      const polygon = L.polygon(zone.coordinates, {
+        color: zone.color,
+        weight: 2,
+        fillColor: zone.color,
+        fillOpacity: 0.22,
+        dashArray: zone.type === 'kuning' ? '6, 6' : undefined,
+      });
+
+      polygon.bindPopup(`
+        <div style="font-family: Inter, system-ui, sans-serif; max-width: 250px; line-height: 1.4;">
+          <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: ${zone.color}; letter-spacing: 0.5px;">
+            ${zone.type === 'merah' ? '🔴 ZONA MERAH (BEBAS PKL)' : zone.type === 'kuning' ? '🟡 ZONA KUNING (WAKTU TERBATAS)' : '🟢 ZONA HIJAU (RESMI BINAAN)'}
+          </div>
+          <div style="font-size: 13px; font-weight: 700; color: #1E293B; margin: 3px 0 5px 0;">
+            ${zone.name}
+          </div>
+          <p style="font-size: 11px; color: #475569; margin: 0 0 6px 0;">
+            ${zone.description}
+          </p>
+          <div style="font-size: 10px; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 6px 8px; border-radius: 6px; color: #334155;">
+            <div style="margin-bottom: 3px;">⚖️ <b>Dasar:</b> ${zone.legalBasis}</div>
+            <div>⏰ <b>Aturan:</b> ${zone.operatingRules}</div>
+          </div>
+        </div>
+      `);
+
+      polygon.addTo(zonesLayer);
+    });
+  }, [isLeafletReady, showZones]);
+
+  // Sinkronisasi Marker Lokasi Pengguna (GPS)
+  useEffect(() => {
+    if (!isLeafletReady || !mapInstanceRef.current || !userMarkerRef.current) return;
+    const L = window.L;
+    const userLayer = userMarkerRef.current;
+    userLayer.clearLayers();
+
+    if (!userLocation) return;
+
+    const userIcon = L.divIcon({
+      className: 'custom-user-location-pin',
+      html: `
+        <div style="position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;">
+          <div style="position: absolute; width: 36px; height: 36px; border-radius: 50%; background: rgba(37, 99, 235, 0.25); animation: pulse 2s infinite;"></div>
+          <div style="width: 18px; height: 18px; border-radius: 50%; background: #2563EB; border: 3px solid #FFFFFF; box-shadow: 0 3px 8px rgba(0,0,0,0.35);"></div>
+        </div>
+      `,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+    });
+
+    const marker = L.marker([userLocation.latitude, userLocation.longitude], {
+      icon: userIcon,
+      zIndexOffset: 2000,
+    });
+
+    marker.bindPopup(`
+      <div style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; color: #2563EB; padding: 2px;">
+        📍 Posisi GPS Anda Saat Ini
+      </div>
+    `);
+
+    marker.addTo(userLayer);
+    mapInstanceRef.current.flyTo([userLocation.latitude, userLocation.longitude], 15, { duration: 1.0 });
+  }, [isLeafletReady, userLocation]);
+
   useEffect(() => {
     if (!mapInstanceRef.current || !selectedVendor) return;
     const map = mapInstanceRef.current;
@@ -365,8 +451,8 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
         style={{ minHeight: height === '100%' ? '480px' : height }}
       />
 
-      {/* Kontrol Cepat di Peta: Fokus Bandar Lampung & Fullscreen Toggle */}
-      <div className="absolute top-4 left-4 z-[990] flex items-center gap-2">
+      {/* Kontrol Cepat di Peta: Fokus Bandar Lampung, Toggle Zonasi & Fullscreen Toggle */}
+      <div className="absolute top-4 left-4 z-[990] flex flex-wrap items-center gap-2">
         <button
           onClick={handleResetView}
           className="bg-white hover:bg-surface-container-low text-text-primary text-xs font-bold px-3 py-1.5 rounded-lg border border-border-subtle shadow-soft flex items-center gap-1.5 transition-colors cursor-pointer"
@@ -374,6 +460,18 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
         >
           <Compass className="w-3.5 h-3.5 text-primary" />
           <span>Kota Bandar Lampung</span>
+        </button>
+
+        <button
+          onClick={() => setShowZones(!showZones)}
+          className={`text-xs font-bold px-3 py-1.5 rounded-lg border shadow-soft flex items-center gap-1.5 transition-all cursor-pointer ${showZones
+              ? 'bg-primary text-white border-primary shadow-xs'
+              : 'bg-white hover:bg-surface-container-low text-text-primary border-border-subtle'
+            }`}
+          title="Tampilkan / Sembunyikan Layer Poligon Zonasi Perda Pemkot"
+        >
+          <Layers className="w-3.5 h-3.5" />
+          <span>{showZones ? 'Zonasi Aktif' : 'Tampilkan Zonasi'}</span>
         </button>
 
         <button
@@ -395,37 +493,60 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
         </button>
       </div>
 
-      {/* Legenda Status Lapak PKL Sesuai Ketentuan Warna:
-          1. Disetujui / Terverifikasi (Resmi): Hijau #16A34A
-          2. Menunggu Pemeriksaan: Kuning #EAB308
-          3. Ditolak / Non-Zonasi: Merah #DC2626
-      */}
-      <div className="absolute bottom-4 left-4 z-[990] bg-white/95 backdrop-blur-xs p-3 rounded-xl border border-border-subtle shadow-card text-[11px] text-text-primary space-y-2">
-        <div className="font-bold border-b border-border-subtle pb-1 mb-1 flex items-center gap-1.5 text-text-primary">
-          <MapPin className="w-3.5 h-3.5 text-primary" />
-          <span>Status Lapak PKL</span>
+      {/* Legenda Status Lapak PKL & Poligon Zonasi Pemkot */}
+      <div className="absolute bottom-4 left-4 z-[990] bg-white/95 backdrop-blur-xs p-3 rounded-xl border border-border-subtle shadow-card text-[11px] text-text-primary space-y-2 max-w-xs">
+        <div className="font-bold border-b border-border-subtle pb-1 mb-1 flex items-center justify-between text-text-primary">
+          <div className="flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-primary" />
+            <span>Legenda Spasial</span>
+          </div>
+          <span className="text-[9px] px-1.5 py-0.5 rounded bg-surface-container-low text-text-muted font-mono font-semibold">GIS</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span
-            className="w-3 h-3 rounded-full inline-block border border-white shadow-xs flex-shrink-0"
-            style={{ backgroundColor: '#16A34A' }}
-          />
-          <span className="font-medium">Disetujui / Terverifikasi (Resmi)</span>
+
+        {/* Status Marker Pin */}
+        <div className="space-y-1">
+          <div className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Status Lapak</div>
+          <div className="flex items-center gap-2">
+            <span
+              className="w-2.5 h-2.5 rounded-full inline-block border border-white shadow-xs flex-shrink-0"
+              style={{ backgroundColor: '#16A34A' }}
+            />
+            <span className="font-medium">Terverifikasi (Resmi)</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span
+              className="w-2.5 h-2.5 rounded-full inline-block border border-white shadow-xs flex-shrink-0"
+              style={{ backgroundColor: '#EAB308' }}
+            />
+            <span className="font-medium">Menunggu / Ditinjau</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span
+              className="w-2.5 h-2.5 rounded-full inline-block border border-white shadow-xs flex-shrink-0"
+              style={{ backgroundColor: '#DC2626' }}
+            />
+            <span className="font-medium">Ditolak / Non-Zonasi</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span
-            className="w-3 h-3 rounded-full inline-block border border-white shadow-xs flex-shrink-0"
-            style={{ backgroundColor: '#EAB308' }}
-          />
-          <span className="font-medium">Menunggu Pemeriksaan</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span
-            className="w-3 h-3 rounded-full inline-block border border-white shadow-xs flex-shrink-0"
-            style={{ backgroundColor: '#DC2626' }}
-          />
-          <span className="font-medium">Ditolak / Non-Zonasi</span>
-        </div>
+
+        {/* Layer Poligon Zonasi */}
+        {showZones && (
+          <div className="space-y-1 pt-1.5 border-t border-border-subtle">
+            <div className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Zonasi Perda Pemkot</div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-2 rounded-xs border border-green-600 bg-green-500/30 flex-shrink-0" />
+              <span>Zona Hijau (Sentra Binaan)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-2 rounded-xs border border-amber-600 bg-amber-500/30 flex-shrink-0" />
+              <span>Zona Kuning (Waktu Terbatas)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-2 rounded-xs border border-red-600 bg-red-500/30 flex-shrink-0" />
+              <span>Zona Merah (Kawasan Bebas PKL)</span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

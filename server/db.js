@@ -108,6 +108,18 @@ export async function initDatabase() {
       verified_at TEXT,
       verified_by TEXT
     );
+
+    CREATE TABLE IF NOT EXISTS audit_logs (
+      id TEXT PRIMARY KEY,
+      vendor_id TEXT NOT NULL,
+      action TEXT NOT NULL,
+      previous_status TEXT,
+      new_status TEXT NOT NULL,
+      notes TEXT,
+      actor_name TEXT NOT NULL,
+      actor_id TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
   `);
 
   // Seed initial data if empty

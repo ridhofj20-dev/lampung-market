@@ -7,6 +7,7 @@ import { fetchVendorsApi, fetchCategoriesApi } from '@/lib/api';
 import { DISTRICTS } from '@/lib/data';
 import { Vendor, Category } from '@/types';
 import { Link, useRouter } from '@/lib/router';
+import { calculateHaversineDistance, formatDistance, getUserLocation, Coordinates } from '@/lib/geo';
 import { 
   Search, 
   MapPin, 
@@ -18,7 +19,9 @@ import {
   Compass, 
   ChevronDown,
   Layers,
-  Map
+  Map,
+  Navigation,
+  Loader2
 } from 'lucide-react';
 
 export const KatalogPage: React.FC = () => {
@@ -42,16 +45,36 @@ export const KatalogPage: React.FC = () => {
   const [sortBy, setSortBy] = useState<string>('default');
   const [selectedVendorForModal, setSelectedVendorForModal] = useState<Vendor | null>(null);
 
+  // State Spasial GPS Pengunjung (Algoritma Haversine)
+  const [userLocation, setUserLocation] = useState<Coordinates | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
+
   // Pagination / Load More
   const [itemsPerPage] = useState<number>(8);
   const [page, setPage] = useState<number>(1);
+
+  const handleGetLocation = async () => {
+    setLocating(true);
+    setLocationError(null);
+    try {
+      const loc = await getUserLocation();
+      setUserLocation(loc);
+      setSortBy('nearest');
+      setPage(1);
+    } catch (err: any) {
+      setLocationError(err?.message || 'Gagal mengakses GPS. Pastikan izin lokasi diizinkan di browser Anda.');
+    } finally {
+      setLocating(false);
+    }
+  };
 
   // Ambil hanya pedagang publik terverifikasi
   const publicVendors = useMemo(() => {
     return vendors.filter((v) => v.isPublic && v.status === 'terverifikasi');
   }, [vendors]);
 
-  // Logika Filter dan Sorting
+  // Logika Filter dan Sorting (Termasuk Haversine Distance Sorting)
   const filteredVendors = useMemo(() => {
     let result = publicVendors.filter((vendor) => {
       const matchSearch =
@@ -71,7 +94,23 @@ export const KatalogPage: React.FC = () => {
     });
 
     // Sorting
-    if (sortBy === 'name-asc') {
+    if (sortBy === 'nearest' && userLocation) {
+      result.sort((a, b) => {
+        const distA = calculateHaversineDistance(
+          userLocation.latitude,
+          userLocation.longitude,
+          a.latitude,
+          a.longitude
+        );
+        const distB = calculateHaversineDistance(
+          userLocation.latitude,
+          userLocation.longitude,
+          b.latitude,
+          b.longitude
+        );
+        return distA - distB;
+      });
+    } else if (sortBy === 'name-asc') {
       result.sort((a, b) => a.businessName.localeCompare(b.businessName));
     } else if (sortBy === 'name-desc') {
       result.sort((a, b) => b.businessName.localeCompare(a.businessName));
@@ -80,7 +119,7 @@ export const KatalogPage: React.FC = () => {
     }
 
     return result;
-  }, [publicVendors, searchQuery, selectedCategory, selectedDistrict, sortBy]);
+  }, [publicVendors, searchQuery, selectedCategory, selectedDistrict, sortBy, userLocation]);
 
   // Paginated Data
   const paginatedVendors = useMemo(() => {
@@ -205,10 +244,33 @@ export const KatalogPage: React.FC = () => {
                   className="text-xs bg-surface-container-low hover:bg-surface-container border border-border-subtle rounded-xl px-3 py-2.5 text-text-primary outline-none font-semibold cursor-pointer transition-colors"
                 >
                   <option value="default">Urutkan: Rekomendasi</option>
+                  <option value="nearest" disabled={!userLocation}>
+                    📍 Jarak Terdekat (Haversine) {!userLocation ? '(Nyalakan GPS)' : ''}
+                  </option>
                   <option value="name-asc">Nama Usaha (A - Z)</option>
                   <option value="name-desc">Nama Usaha (Z - A)</option>
                   <option value="newest">Terbaru Terdaftar</option>
                 </select>
+
+                {/* Tombol GPS Haversine Jarak Terdekat */}
+                <button
+                  type="button"
+                  onClick={handleGetLocation}
+                  disabled={locating}
+                  className={`text-xs px-3 py-2.5 rounded-xl font-bold border flex items-center gap-1.5 transition-all cursor-pointer ${
+                    userLocation
+                      ? 'bg-blue-50 text-blue-700 border-blue-200 shadow-xs'
+                      : 'bg-white hover:bg-surface-container-low text-text-primary border-border-subtle shadow-soft'
+                  }`}
+                  title="Deteksi posisi Anda untuk mengurutkan pedagang terdekat dengan rumus Haversine"
+                >
+                  {locating ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+                  ) : (
+                    <Navigation className={`w-3.5 h-3.5 ${userLocation ? 'text-blue-600 fill-blue-600' : 'text-primary'}`} />
+                  )}
+                  <span>{userLocation ? 'GPS Terhubung' : 'Cari Terdekat dari Saya'}</span>
+                </button>
 
                 {/* Tombol Reset Filter */}
                 {activeFilterCount > 0 && (
@@ -311,6 +373,16 @@ export const KatalogPage: React.FC = () => {
                             {vendor.id}
                           </span>
                         </div>
+
+                        {/* Jarak GPS Haversine */}
+                        {userLocation && typeof vendor.latitude === 'number' && typeof vendor.longitude === 'number' && (
+                          <div className="absolute bottom-2 right-3">
+                            <span className="text-[10px] font-bold bg-blue-600/95 backdrop-blur-xs text-white px-2 py-0.5 rounded-md shadow-xs flex items-center gap-1 border border-white/20">
+                              <Navigation className="w-2.5 h-2.5 fill-white" />
+                              <span>{formatDistance(calculateHaversineDistance(userLocation.latitude, userLocation.longitude, vendor.latitude, vendor.longitude))}</span>
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       {/* Konten Kartu */}

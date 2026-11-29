@@ -43,67 +43,59 @@ export const HomePage: React.FC = () => {
       <PublicNavbar />
 
       <main className="flex-1">
-        {/* HERO SECTION DENGAN MERAH UTAMA & SENTUHAN BIRU MUDA */}
-        <section className="relative overflow-hidden bg-primary text-white py-16 lg:py-24 border-b border-primary-container">
-          {/* Subtle light accents */}
-          <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-brand-blue-light/10 rounded-full blur-3xl pointer-events-none" />
+        {/* HERO SECTION DENGAN GAMBAR BACKGROUND UMKM BANDAR LAMPUNG */}
+        <section className="relative overflow-hidden bg-slate-950 text-white min-h-[480px] lg:min-h-[540px] flex flex-col justify-between pt-8 sm:pt-12 pb-8 border-b border-border-subtle">
+          {/* Gambar Background UMKM Bandar Lampung */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/images/background-tugu-gajah-umkm-bandar-lampung.png')" }}
+          />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center max-w-3xl mx-auto space-y-6">
-              {/* Badge Pemkot & Kampus */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold text-white">
-                <Sparkles className="w-4 h-4 text-brand-blue-light" />
-                <span>Pemerintah Kota Bandar Lampung &bull; Universitas Teknokrat Indonesia</span>
-              </div>
+          {/* Overlay Vignette Halus agar Foto Tetap Terlihat Penuh dan Teks Terbaca Jelas */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/75 pointer-events-none" />
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          {/* Bagian Pinggir Atas: Judul Rapi */}
+          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="text-left max-w-xl">
+              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                 Sistem Pendataan &amp; Pemetaan PKL <br />
-                <span className="text-brand-blue-light">Kota Bandar Lampung</span>
+                <span className="text-brand-blue-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                  Kota Bandar Lampung
+                </span>
               </h1>
+            </div>
+          </div>
 
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
-                Platform Smart City resmi untuk mempermudah pencarian lapak pedagang kaki lima, mendukung kemajuan UMKM lokal, dan mewujudkan tata kelola perkotaan yang terintegrasi.
-              </p>
+          {/* Bagian Tengah Bawah: Deskripsi & Statistik */}
+          <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4 pt-12 sm:pt-16">
+            <p className="text-xs sm:text-sm text-white font-medium leading-relaxed max-w-2xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+              Platform Smart City resmi untuk mempermudah pencarian lapak pedagang kaki lima, mendukung kemajuan UMKM lokal, dan mewujudkan tata kelola perkotaan yang terintegrasi.
+            </p>
 
-              {/* ACTION SHORTCUT BUTTONS */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
-                <Link
-                  href="/katalog"
-                  className="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-surface-container-low text-primary font-bold text-sm rounded-xl shadow-soft transition-all flex items-center justify-center gap-2 group"
-                >
-                  <Compass className="w-4 h-4 text-primary" />
-                  <span>Jelajahi Katalog PKL</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  href="/peta"
-                  className="w-full sm:w-auto px-6 py-3.5 bg-primary-container hover:bg-primary-container/80 text-white font-semibold text-sm rounded-xl border border-white/25 backdrop-blur-xs transition-colors flex items-center justify-center gap-2"
-                >
-                  <Map className="w-4 h-4 text-brand-blue-light" />
-                  <span>Buka Peta Digital</span>
-                </Link>
+            {/* Statistik Cepat */}
+            <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto text-center pt-2">
+              <div className="space-y-0.5">
+                <div className="text-2xl sm:text-3xl font-black text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                  {publicVendors.length}
+                </div>
+                <div className="text-[11px] sm:text-xs text-white/90 font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+                  Lapak Terdaftar
+                </div>
               </div>
-
-              {/* STATISTIK CEPAT */}
-              <div className="pt-8 grid grid-cols-3 gap-4 max-w-xl mx-auto text-center border-t border-white/15">
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                    {publicVendors.length}
-                  </div>
-                  <div className="text-xs text-white/80 mt-0.5">Lapak Terdaftar</div>
+              <div className="space-y-0.5">
+                <div className="text-2xl sm:text-3xl font-black text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                  14+
                 </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                    14+
-                  </div>
-                  <div className="text-xs text-white/80 mt-0.5">Kecamatan Aktif</div>
+                <div className="text-[11px] sm:text-xs text-white/90 font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+                  Kecamatan Aktif
                 </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                    {categories.length}
-                  </div>
-                  <div className="text-xs text-white/80 mt-0.5">Ragam Kategori</div>
+              </div>
+              <div className="space-y-0.5">
+                <div className="text-2xl sm:text-3xl font-black text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                  {categories.length}
+                </div>
+                <div className="text-[11px] sm:text-xs text-white/90 font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+                  Ragam Kategori
                 </div>
               </div>
             </div>

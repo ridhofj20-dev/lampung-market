@@ -192,11 +192,40 @@ router.patch('/:id/status', requireAuth, requireRole('admin'), (req, res) => {
     [status, nextNotes, isPublic, now, verifier, id]
   );
 
+  // Catat Audit Trail Aksi Verifikasi
+  const logId = `LOG-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+  try {
+    runSql(
+      `INSERT INTO audit_logs (id, vendor_id, action, previous_status, new_status, notes, actor_name, actor_id, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        logId,
+        id,
+        `VERIFIKASI_${status.toUpperCase()}`,
+        existing.status,
+        status,
+        nextNotes || '',
+        verifier,
+        req.user.id,
+        now,
+      ]
+    );
+  } catch (logErr) {
+    console.warn('Gagal mencatat audit log:', logErr);
+  }
+
   const updated = queryOne('SELECT * FROM vendors WHERE id = ?', [id]);
   return res.json({
     message: 'Status pengajuan berhasil diperbarui.',
     vendor: mapVendorRow(updated),
   });
+});
+
+// GET /api/vendors/:id/audit-logs - Riwayat peninjauan & verifikasi
+router.get('/:id/audit-logs', requireAuth, (req, res) => {
+  const { id } = req.params;
+  const logs = queryAll('SELECT * FROM audit_logs WHERE vendor_id = ? ORDER BY created_at DESC', [id]);
+  return res.json({ logs });
 });
 
 // PATCH /api/vendors/:id/toggle-public - Admin ubah visibilitas publik

@@ -7,16 +7,21 @@ import { getStoredVendors, getStoredCategories } from '@/lib/store';
 import { fetchVendorsApi, fetchCategoriesApi } from '@/lib/api';
 import { DISTRICTS } from '@/lib/data';
 import { Vendor, Category } from '@/types';
+import { calculateHaversineDistance, formatDistance, getUserLocation, Coordinates } from '@/lib/geo';
 import { 
   Search, 
   MapPin, 
   RotateCcw,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Navigation,
+  Loader2
 } from 'lucide-react';
 
 export const PublicMapPage: React.FC = () => {
   const [vendors, setVendors] = useState<Vendor[]>(() => getStoredVendors());
   const [categories, setCategories] = useState<Category[]>(() => getStoredCategories());
+  const [userLocation, setUserLocation] = useState<Coordinates | null>(null);
+  const [locating, setLocating] = useState(false);
 
   useEffect(() => {
     fetchVendorsApi().then((data) => {
@@ -34,6 +39,18 @@ export const PublicMapPage: React.FC = () => {
   const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
   const [modalVendor, setModalVendor] = useState<Vendor | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  const handleGetLocation = async () => {
+    setLocating(true);
+    try {
+      const loc = await getUserLocation();
+      setUserLocation(loc);
+    } catch (err: any) {
+      alert('Gagal mendeteksi lokasi GPS Anda: ' + (err?.message || 'Izin ditolak'));
+    } finally {
+      setLocating(false);
+    }
+  };
 
   const filteredVendors = useMemo(() => {
     return vendors.filter((v) => {
@@ -109,6 +126,25 @@ export const PublicMapPage: React.FC = () => {
                 className="w-full text-xs bg-white border border-border-subtle rounded-xl pl-9 pr-3 py-2 outline-none focus:border-primary text-text-primary"
               />
             </div>
+
+            {/* Tombol GPS Haversine */}
+            <button
+              type="button"
+              onClick={handleGetLocation}
+              disabled={locating}
+              className={`w-full py-2 px-3 rounded-xl text-xs font-bold border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                userLocation
+                  ? 'bg-blue-50 text-blue-700 border-blue-200 shadow-xs'
+                  : 'bg-white hover:bg-surface-container-low text-text-primary border-border-subtle shadow-soft'
+              }`}
+            >
+              {locating ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
+              ) : (
+                <Navigation className={`w-3.5 h-3.5 ${userLocation ? 'text-blue-600 fill-blue-600' : 'text-primary'}`} />
+              )}
+              <span>{userLocation ? 'GPS Terhubung (Lihat Titik Biru)' : 'Cari Terdekat dari Saya (GPS)'}</span>
+            </button>
 
             {/* Filter Dropdown */}
             <div className="grid grid-cols-2 gap-2">
@@ -198,15 +234,22 @@ export const PublicMapPage: React.FC = () => {
                         {vendor.district} &bull; {vendor.address}
                       </p>
                       <div className="flex items-center justify-between gap-1 mt-1.5">
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setModalVendor(vendor);
-                          }}
-                          className="text-[10px] font-bold text-primary hover:underline block"
-                        >
-                          Detail Lengkap
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setModalVendor(vendor);
+                            }}
+                            className="text-[10px] font-bold text-primary hover:underline block"
+                          >
+                            Detail
+                          </button>
+                          {userLocation && typeof vendor.latitude === 'number' && typeof vendor.longitude === 'number' && (
+                            <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
+                              {formatDistance(calculateHaversineDistance(userLocation.latitude, userLocation.longitude, vendor.latitude, vendor.longitude))}
+                            </span>
+                          )}
+                        </div>
                         <StatusBadge status={vendor.status} size="sm" />
                       </div>
                     </div>
@@ -232,6 +275,7 @@ export const PublicMapPage: React.FC = () => {
           <LeafletMap
             vendors={filteredVendors}
             selectedVendor={selectedVendor}
+            userLocation={userLocation}
             onSelectVendor={(v) => {
               setSelectedVendor(v);
               setModalVendor(v);

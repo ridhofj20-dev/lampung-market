@@ -42,6 +42,22 @@ export const AdminVendorsPage: React.FC = () => {
   const [newDistrict, setNewDistrict] = useState(DISTRICTS[0].name);
   const [newPhone, setNewPhone] = useState('');
   const [newAddress, setNewAddress] = useState('');
+  const [newPhotoUrl, setNewPhotoUrl] = useState('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80');
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 3 * 1024 * 1024) {
+        alert('Ukuran foto maksimal 3 MB');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setNewPhotoUrl(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const filteredVendors = vendors.filter((v) => {
     const matchSearch =
@@ -79,6 +95,7 @@ export const AdminVendorsPage: React.FC = () => {
       phone: newPhone,
       address: newAddress || `Jl. Utama ${newDistrict}`,
       subDistrict: DISTRICTS.find((d) => d.name === newDistrict)?.subDistricts[0] || 'Pusat',
+      photoUrl: newPhotoUrl,
     };
 
     try {
@@ -339,6 +356,29 @@ export const AdminVendorsPage: React.FC = () => {
                   className="w-full bg-surface-container-low border border-border-subtle rounded-xl p-2.5 text-text-primary outline-none focus:bg-white focus:border-primary transition-all"
                   placeholder="Jl. Raden Intan No. 20"
                 />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-text-primary mb-1">Foto Makanan / Usaha Lapak</label>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={newPhotoUrl}
+                    alt="Preview"
+                    className="w-14 h-14 rounded-xl object-cover border border-border-subtle flex-shrink-0"
+                    onError={(e: any) => {
+                      e.target.src = 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80';
+                    }}
+                  />
+                  <div className="flex-1">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="text-xs text-text-muted file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-surface-container-low file:text-primary hover:file:bg-surface-container cursor-pointer"
+                    />
+                    <p className="text-[10px] text-text-muted mt-1">Pilih foto dari komputer/HP (JPG, PNG, WebP maks 3MB)</p>
+                  </div>
+                </div>
               </div>
 
               <div className="pt-3 border-t border-border-subtle flex justify-end gap-2">
