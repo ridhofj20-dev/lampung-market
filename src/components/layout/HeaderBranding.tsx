@@ -34,27 +34,20 @@ export const HeaderBranding: React.FC<HeaderBrandingProps> = ({
       {/* Teks Identitas Sistem */}
       {!compact && (
         <div className="flex flex-col text-left items-start leading-tight min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span
-              className={`font-black tracking-tight text-xs sm:text-sm lg:text-base leading-none ${
-                isDark ? 'text-white' : 'text-primary'
-              }`}
-            >
-              LAMPUNG MARKET
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5 mt-1">
-            <span
-              className={`text-[10px] sm:text-xs leading-none whitespace-nowrap ${
-                isDark ? 'text-slate-300' : 'text-text-muted'
-              }`}
-            >
-              Kota Bandar Lampung
-            </span>
-            <span className="text-[8px] sm:text-[9px] px-1.5 py-0.5 rounded bg-surface-container text-primary font-bold uppercase tracking-wider border border-border-subtle leading-none">
-              Smart City
-            </span>
-          </div>
+          <span
+            className={`font-black tracking-tight text-xs sm:text-sm lg:text-base leading-none ${
+              isDark ? 'text-white' : 'text-primary'
+            }`}
+          >
+            LAMPUNG MARKET
+          </span>
+          <span
+            className={`text-[10px] sm:text-xs leading-none mt-1 whitespace-nowrap ${
+              isDark ? 'text-slate-300' : 'text-text-muted'
+            }`}
+          >
+            Kota Bandar Lampung
+          </span>
         </div>
       )}
     </Link>
