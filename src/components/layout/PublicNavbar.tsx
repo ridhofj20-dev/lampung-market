@@ -22,16 +22,16 @@ export const PublicNavbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border-subtle shadow-soft">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border-subtle shadow-soft w-full">
+      <div className="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 w-full">
           {/* Logo Brand */}
           <div className="flex-shrink-0">
             <HeaderBranding />
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1.5">
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = path === link.href;
@@ -39,41 +39,41 @@ export const PublicNavbar: React.FC = () => {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm transition-all ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg text-xs lg:text-sm whitespace-nowrap transition-all ${
                     isActive
                       ? 'bg-surface-container-low text-primary font-bold'
                       : 'text-text-primary hover:text-primary hover:bg-surface-container-low font-medium'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-text-muted'}`} />
-                  {link.label}
+                  <Icon className={`w-3.5 h-3.5 lg:w-4 lg:h-4 ${isActive ? 'text-primary' : 'text-text-muted'}`} />
+                  <span>{link.label}</span>
                 </Link>
               );
             })}
           </nav>
 
           {/* Action Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-1.5 lg:gap-2.5">
             <Link
               href="/login"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-text-primary hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors border border-border-subtle"
+              className="flex items-center gap-1 px-2.5 py-1.5 lg:px-3 text-xs lg:text-sm font-semibold text-text-primary hover:text-primary hover:bg-surface-container-low rounded-lg transition-colors border border-border-subtle whitespace-nowrap"
             >
-              <LogIn className="w-4 h-4" />
+              <LogIn className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
               <span>Masuk</span>
             </Link>
             <Link
               href="/pedagang/dashboard"
-              className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-primary hover:bg-primary-hover rounded-lg shadow-soft transition-all"
+              className="flex items-center gap-1 px-3 py-1.5 lg:px-4 lg:py-2 text-xs lg:text-sm font-semibold text-white bg-primary hover:bg-primary-hover rounded-lg shadow-soft transition-all whitespace-nowrap"
             >
-              <Store className="w-4 h-4" />
+              <Store className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
               <span>Portal Pedagang</span>
             </Link>
             <Link
               href="/admin/dashboard"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-primary bg-surface-container hover:bg-surface-container-high rounded-lg transition-colors border border-border-subtle"
+              className="flex items-center gap-1 px-2 py-1.5 lg:px-2.5 text-xs font-bold text-primary bg-surface-container hover:bg-surface-container-high rounded-lg transition-colors border border-border-subtle whitespace-nowrap"
               title="Akses Langsung Admin Command Center"
             >
-              <ShieldCheck className="w-4 h-4 text-primary" />
+              <ShieldCheck className="w-3.5 h-3.5 text-primary" />
               <span>Admin</span>
             </Link>
           </div>

@@ -3,8 +3,8 @@ import { Link } from '@/lib/router';
 
 export const PublicFooter: React.FC = () => {
   return (
-    <footer className="bg-text-primary text-white border-t border-slate-700">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <footer className="bg-text-primary text-white border-t border-slate-700 w-full max-w-full overflow-x-hidden">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Kolom 1: Logo & Profil */}
           <div className="md:col-span-2 space-y-4">

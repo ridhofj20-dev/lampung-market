@@ -39,15 +39,15 @@ export const HomePage: React.FC = () => {
   }, [vendors]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background font-sans text-text-primary">
+    <div className="min-h-screen flex flex-col bg-background font-sans text-text-primary w-full max-w-full overflow-x-hidden">
       <PublicNavbar />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full max-w-full overflow-x-hidden">
         {/* HERO SECTION DENGAN GAMBAR BACKGROUND UMKM BANDAR LAMPUNG */}
-        <section className="relative overflow-hidden bg-slate-950 text-white min-h-[480px] lg:min-h-[540px] flex flex-col justify-between pt-8 sm:pt-12 pb-8 border-b border-border-subtle">
+        <section className="relative overflow-hidden bg-slate-950 text-white min-h-[480px] lg:min-h-[540px] flex flex-col justify-between pt-8 sm:pt-12 pb-8 border-b border-border-subtle w-full max-w-full">
           {/* Gambar Background UMKM Bandar Lampung */}
           <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat w-full h-full"
             style={{ backgroundImage: "url('/images/background-tugu-gajah-umkm-bandar-lampung.png')" }}
           />
 
@@ -103,8 +103,8 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* SECTION CUPLIKAN PETA DIGITAL */}
-        <section className="py-12 bg-white border-b border-border-subtle">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <section className="py-12 bg-white border-b border-border-subtle w-full max-w-full">
+          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
@@ -136,7 +136,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* SECTION CUPLIKAN LAPAK UNGGULAN & SHORTCUT KATALOG */}
-        <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <section className="py-14 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border-subtle pb-4">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
@@ -227,8 +227,8 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* SECTION CALL TO ACTION UNTUK PEDAGANG */}
-        <section className="bg-surface-container-low border-t border-border-subtle py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="bg-surface-container-low border-t border-border-subtle py-14 w-full max-w-full">
+          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-white rounded-2xl p-8 sm:p-10 border border-border-subtle shadow-soft flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-3 max-w-xl text-center md:text-left">
                 <span className="text-xs font-bold text-primary uppercase tracking-wider bg-surface-container px-3 py-1 rounded-full border border-border-subtle inline-block">
