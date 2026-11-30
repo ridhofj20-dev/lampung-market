@@ -120,7 +120,7 @@ export const PedagangProfilePage: React.FC = () => {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div className="fixed inset-0 bg-slate-900/60" onClick={() => setSidebarOpen(false)} />
-          <div className="relative z-10 w-64 h-full">
+          <div className="relative z-10 w-72 max-w-[85vw] h-full">
             <PedagangSidebar onClose={() => setSidebarOpen(false)} />
           </div>
         </div>

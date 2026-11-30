@@ -33,7 +33,7 @@ export const PedagangSidebar: React.FC<PedagangSidebarProps> = ({ onClose }) => 
   ];
 
   return (
-    <aside className="w-64 h-full bg-white text-text-primary flex flex-col flex-shrink-0 border-r border-border-subtle shadow-soft">
+    <aside className="w-72 h-full bg-white text-text-primary flex flex-col flex-shrink-0 border-r border-border-subtle shadow-soft">
       <div className="p-4 border-b border-border-subtle bg-surface-container-low/50">
         <HeaderBranding />
       </div>
