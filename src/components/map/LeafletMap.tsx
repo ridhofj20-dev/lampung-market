@@ -172,7 +172,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
 
         const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &bull; Smart Street Vendor Bandar Lampung',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &bull; LAMPUNG MARKET Bandar Lampung',
         });
 
         osmLayer.addTo(map);

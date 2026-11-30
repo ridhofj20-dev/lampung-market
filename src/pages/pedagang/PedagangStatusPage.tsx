@@ -206,7 +206,7 @@ export const PedagangStatusPage: React.FC = () => {
                       <div className="space-y-0.5">
                         <span className="font-bold text-text-primary">3. Validasi Titik Koordinat Lapak &amp; Publikasi</span>
                         <p className="text-text-muted text-[11px]">
-                          Titik lapak diaktifkan pada Peta Digital Smart Street Vendor untuk diakses masyarakat.
+                          Titik lapak diaktifkan pada Peta Digital LAMPUNG MARKET untuk diakses masyarakat.
                         </p>
                       </div>
                     </div>

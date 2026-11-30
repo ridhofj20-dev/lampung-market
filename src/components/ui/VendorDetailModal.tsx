@@ -175,7 +175,7 @@ export const VendorDetailModal: React.FC<VendorDetailModalProps> = ({
             <div className="p-3 bg-surface-container-low rounded-xl border border-border-subtle text-xs text-text-muted flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-primary flex-shrink-0" />
               <span>
-                Sesuai kebijakan privasi Smart Street Vendor, informasi kontak pribadi pedagang dijaga kerahasiaannya dan tidak dipublikasikan ke publik tanpa persetujuan resmi.
+                Sesuai kebijakan privasi LAMPUNG MARKET, informasi kontak pribadi pedagang dijaga kerahasiaannya dan tidak dipublikasikan ke publik tanpa persetujuan resmi.
               </span>
             </div>
           )}

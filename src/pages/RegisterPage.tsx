@@ -67,7 +67,7 @@ export const RegisterPage: React.FC = () => {
           Pendaftaran Usaha PKL
         </h2>
         <p className="mt-1 text-xs text-text-muted">
-          Daftarkan identitas dan usaha Anda ke sistem Smart Street Vendor Bandar Lampung
+          Daftarkan identitas dan usaha Anda ke sistem LAMPUNG MARKET Bandar Lampung
         </p>
       </div>
 

@@ -66,7 +66,7 @@ export const VendorQrCodeModal: React.FC<VendorQrCodeModalProps> = ({ vendor, on
                   Pemerintah Kota Bandar Lampung
                 </div>
                 <div className="text-[10px] text-text-muted font-medium">
-                  Smart Street Vendor Digital ID
+                  LAMPUNG MARKET Digital ID
                 </div>
               </div>
             </div>

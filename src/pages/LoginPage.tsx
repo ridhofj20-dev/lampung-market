@@ -118,7 +118,7 @@ export const LoginPage: React.FC = () => {
           <HeaderBranding />
         </div>
         <h2 className="text-2xl font-bold tracking-tight text-text-primary">
-          Masuk ke Smart Street Vendor
+          Masuk ke LAMPUNG MARKET
         </h2>
         <p className="mt-1 text-xs text-text-muted">
           Pusat integrasi pendataan dan pemetaan PKL Kota Bandar Lampung

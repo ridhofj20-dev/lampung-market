@@ -88,7 +88,7 @@ export const PublicVerificationPage: React.FC = () => {
             <div className="space-y-1">
               <h2 className="text-xl font-bold text-text-primary">Data Registrasi Lapak Tidak Ditemukan</h2>
               <p className="text-xs text-text-muted max-w-md mx-auto">
-                Nomor identitas lapak <strong>{vendorId}</strong> tidak terdaftar dalam basis data resmi Smart Street Vendor Pemerintah Kota Bandar Lampung.
+                Nomor identitas lapak <strong>{vendorId}</strong> tidak terdaftar dalam basis data resmi LAMPUNG MARKET Pemerintah Kota Bandar Lampung.
               </p>
             </div>
           </div>
@@ -230,7 +230,7 @@ export const PublicVerificationPage: React.FC = () => {
                     href="/peta"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-bold hover:bg-primary-hover transition-colors shadow-xs"
                   >
-                    <span>Lihat di Peta Smart Street Vendor</span>
+                    <span>Lihat di Peta LAMPUNG MARKET</span>
                   </Link>
                 </div>
               </div>

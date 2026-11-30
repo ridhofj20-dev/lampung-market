@@ -40,7 +40,7 @@ export const HeaderBranding: React.FC<HeaderBrandingProps> = ({
                 isDark ? 'text-white' : 'text-primary'
               }`}
             >
-              Smart Street Vendor
+              LAMPUNG MARKET
             </span>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-primary font-bold uppercase tracking-wider border border-border-subtle">
               Smart City

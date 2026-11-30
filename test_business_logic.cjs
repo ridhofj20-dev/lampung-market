@@ -1,8 +1,8 @@
-// Test Suite Logika Bisnis & Validasi Smart Street Vendor
+// Test Suite Logika Bisnis & Validasi LAMPUNG MARKET
 const fs = require('fs');
 const path = require('path');
 
-console.log('=== MEMULAI TEST SUITE: SMART STREET VENDOR ===\n');
+console.log('=== MEMULAI TEST SUITE: LAMPUNG MARKET ===\n');
 
 let passedTests = 0;
 let failedTests = 0;

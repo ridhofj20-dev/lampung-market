@@ -223,7 +223,7 @@ export const AdminReportPage: React.FC = () => {
                 <div className="h-16 flex items-center justify-center text-text-muted/40 text-[11px] italic">
                   [ Tanda Tangan &amp; Cap Sistem ]
                 </div>
-                <div className="font-bold underline underline-offset-2">ADMINISTRATOR SMART STREET VENDOR</div>
+                <div className="font-bold underline underline-offset-2">ADMINISTRATOR LAMPUNG MARKET</div>
                 <div className="text-[10px] text-slate-600">NIP. 19850412 201101 1 003</div>
               </div>
 

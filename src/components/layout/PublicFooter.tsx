@@ -23,7 +23,7 @@ export const PublicFooter: React.FC = () => {
                 />
               </div>
               <div>
-                <h3 className="font-bold text-lg leading-tight text-white">Smart Street Vendor</h3>
+                <h3 className="font-bold text-lg leading-tight text-white">LAMPUNG MARKET</h3>
                 <p className="text-xs text-surface-container">Pemerintah Kota Bandar Lampung &amp; Universitas Teknokrat Indonesia</p>
               </div>
             </div>
@@ -74,7 +74,7 @@ export const PublicFooter: React.FC = () => {
         </div>
 
         <div className="pt-8 border-t border-slate-700/80 text-xs text-slate-400 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p>&copy; {new Date().getFullYear()} Smart Street Vendor Kota Bandar Lampung. Kolaborasi Riset &amp; Pengabdian Masyarakat.</p>
+          <p>&copy; {new Date().getFullYear()} LAMPUNG MARKET Kota Bandar Lampung. Kolaborasi Riset &amp; Pengabdian Masyarakat.</p>
           <div className="flex items-center gap-4">
             <Link href="/admin/dashboard" className="text-slate-300 hover:text-white font-medium">
               Portal Admin

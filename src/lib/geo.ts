@@ -1,5 +1,5 @@
 /**
- * Modul Analisis Spasial & GIS untuk Smart Street Vendor Kota Bandar Lampung
+ * Modul Analisis Spasial & GIS untuk LAMPUNG MARKET Kota Bandar Lampung
  * Standar Akademis & Ilmiah Tugas Akhir:
  * 1. Algoritma Haversine (Perhitungan jarak geodesik lingkaran besar / great-circle distance)
  * 2. Ray-Casting Algorithm (Deteksi Point-in-Polygon untuk Geofencing Zonasi Perda)

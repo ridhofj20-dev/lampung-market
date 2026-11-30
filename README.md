@@ -1,4 +1,4 @@
-# Smart Street Vendor (Kota Bandar Lampung)
+# LAMPUNG MARKET (Kota Bandar Lampung)
 
 **Sistem Informasi Pendataan, Verifikasi, dan Pemetaan Spasial Pedagang Kaki Lima Berbasis Web**
 
@@ -8,7 +8,7 @@ Proyek kolaborasi riset dan pengabdian masyarakat antara **Pemerintah Kota Banda
 
 ## 🌟 Ringkasan Aplikasi
 
-Smart Street Vendor dibangun berdasarkan **Product Requirements Document (PRD v1.0)** dengan standar UI/UX modern, profesional, dan responsif:
+LAMPUNG MARKET dibangun berdasarkan **Product Requirements Document (PRD v1.0)** dengan standar UI/UX modern, profesional, dan responsif:
 - **Design System Profesional**: Palet warna elegan Merah Utama (`#C62828`), Merah Sekunder (`#E04444`), Putih (`#FFFFFF`), Biru Muda (`#DCEEFF`), dan Biru Sangat Muda (`#F2F8FF`), dengan tipografi yang bersih dan nyaman dibaca.
 - **Dua Logo Resmi Institusi**: Terintegrasi proporsional tanpa distorsi pada navigasi header, footer, dan modul dashboard:
   1. *Logo Pemerintah Kota Bandar Lampung*

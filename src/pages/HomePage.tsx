@@ -58,7 +58,7 @@ export const HomePage: React.FC = () => {
           <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-left max-w-xl">
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                Sistem Pendataan &amp; Pemetaan PKL <br />
+                Sistem Pendataan &amp; Pemetaan UMKM/PKL <br />
                 <span className="text-brand-blue-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                   Kota Bandar Lampung
                 </span>
