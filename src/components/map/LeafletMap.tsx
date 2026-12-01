@@ -242,7 +242,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
       });
 
       const popupHtml = `
-        <div style="width: 250px; font-family: Inter, system-ui, sans-serif;">
+        <div style="width: 250px; font-family: Poppins, system-ui, sans-serif;">
           <div style="position: relative; width: 100%; height: 110px; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: #F2F8FF;">
             <img src="${vendor.photoUrl}" alt="${vendor.businessName}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80'" />
             <div style="position: absolute; top: 6px; right: 6px; background-color: ${theme.color}; color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; box-shadow: 0 2px 4px rgba(0,0,0,0.25);">
@@ -318,7 +318,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
       });
 
       polygon.bindPopup(`
-        <div style="font-family: Inter, system-ui, sans-serif; max-width: 250px; line-height: 1.4;">
+        <div style="font-family: Poppins, system-ui, sans-serif; max-width: 250px; line-height: 1.4;">
           <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: ${zone.color}; letter-spacing: 0.5px;">
             ${zone.type === 'merah' ? '🔴 ZONA MERAH (BEBAS PKL)' : zone.type === 'kuning' ? '🟡 ZONA KUNING (WAKTU TERBATAS)' : '🟢 ZONA HIJAU (RESMI BINAAN)'}
           </div>
@@ -366,7 +366,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
     });
 
     marker.bindPopup(`
-      <div style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700; color: #2563EB; padding: 2px;">
+      <div style="font-family: Poppins, sans-serif; font-size: 12px; font-weight: 700; color: #2563EB; padding: 2px;">
         📍 Posisi GPS Anda Saat Ini
       </div>
     `);

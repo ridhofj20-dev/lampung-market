@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
   --color-primary: #C62828;
   --color-primary-secondary: #E04444;
   --color-white: #FFFFFF;
@@ -31,7 +31,7 @@ body {
   max-width: 100%;
   background-color: var(--color-bg-main);
   color: var(--color-text-main);
-  font-family: var(--font-inter);
+  font-family: var(--font-poppins);
   overflow-x: hidden;
   margin: 0;
   padding: 0;

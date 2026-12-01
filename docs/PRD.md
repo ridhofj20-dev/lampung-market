@@ -1,604 +1,275 @@
+
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
 
-# Smart Street Vendor
+# LAMPUNG MARKET
 
-**Sistem Informasi Pendataan dan Pemetaan Pedagang Kaki Lima Berbasis
-Web di Kota Bandar Lampung**
+**Sistem Informasi Pendataan, Verifikasi, dan Pemetaan Spasial UMKM / Pedagang Kaki Lima Berbasis Web di Kota Bandar Lampung**
 
-  -----------------------------------------------------------------------
-  Informasi                           Keterangan
-  ----------------------------------- -----------------------------------
-  Nama Produk                         Smart Street Vendor
+| Informasi | Keterangan |
+| :--- | :--- |
+| **Nama Produk** | **LAMPUNG MARKET** |
+| **Versi Dokumen** | 2.0 (Final / Terimplementasi) |
+| **Status** | Live Production (`https://lampung-market.vercel.app`) |
+| **Jenis Produk** | Aplikasi Web Responsif (Single Page Application + REST API) |
+| **Kategori** | Smart City / Sistem Informasi Geografis (WebGIS) |
+| **Wilayah Penerapan** | Kota Bandar Lampung (20 Kecamatan) |
+| **Target Pengguna** | Admin Pemerintah Daerah (Diskop UMKM / Satpol PP), Pedagang UMKM/PKL, dan Masyarakat Umum |
 
-  Versi Dokumen                       1.0
-
-  Status                              Draft
-
-  Jenis Produk                        Aplikasi berbasis web
-
-  Kategori                            Smart City
-
-  Wilayah Penerapan                   Kota Bandar Lampung
-
-  Target Pengguna                     Admin pemerintah daerah, pedagang
-                                      PKL, dan masyarakat
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
+---
 
 ## 1. Pendahuluan
 
 ### 1.1 Latar Belakang
 
-Pedagang kaki lima (PKL) merupakan bagian dari kegiatan ekonomi
-masyarakat perkotaan. Keberadaan PKL menyediakan berbagai kebutuhan
-sehari-hari dan menjadi salah satu sumber mata pencaharian masyarakat.
+Usaha Mikro, Kecil, dan Menengah (UMKM) serta Pedagang Kaki Lima (PKL) merupakan tulang punggung kegiatan ekonomi masyarakat perkotaan di Kota Bandar Lampung. Keberadaan UMKM/PKL menyediakan berbagai kebutuhan sehari-hari, kuliner khas, dan jasa, serta menjadi salah satu sumber utama mata pencaharian masyarakat.
 
-Pengelolaan informasi pedagang dan lokasi berjualan membutuhkan data
-yang terstruktur dan mudah diperbarui. Apabila data masih tersebar atau
-dicatat secara manual, proses pencarian, pemeriksaan, pemetaan, dan
-pembuatan laporan dapat menjadi kurang efisien.
+Pengelolaan informasi pedagang, legalitas zonasi berjualan, dan persebaran lokasi membutuhkan data spasial yang terstruktur, terverifikasi, dan mudah diperbarui. Apabila pendataan masih dilakukan secara manual atau tersebar di dokumen terpisah, proses pencarian lapak oleh warga, penertiban zonasi oleh petugas lapangan, pemeriksaan berkas oleh dinas terkait, hingga pembuatan laporan kedinasan menjadi lambat dan rawan ketidaksinkronan.
 
-Smart Street Vendor dirancang sebagai sistem informasi berbasis web
-untuk membantu pendataan dan pemetaan PKL di Kota Bandar Lampung. Sistem
-ini menyediakan sarana bagi pedagang untuk mendaftarkan informasi usaha,
-bagi admin untuk memeriksa dan mengelola data, serta bagi masyarakat
-untuk mencari informasi pedagang yang telah dipublikasikan.
-
-Permasalahan tersebut merupakan dasar kebutuhan awal produk dan perlu
-divalidasi lebih lanjut melalui observasi atau wawancara dengan calon
-pengguna dan pihak terkait.
+**LAMPUNG MARKET** dirancang sebagai platform sistem informasi berbasis web dan pemetaan spasial (WebGIS) terintegrasi untuk menjembatani tiga aktor utama di Kota Bandar Lampung:
+1. **Pedagang UMKM/PKL** untuk mendaftarkan usaha, menentukan koordinat lokasi berjualan dengan deteksi zonasi otomatis, memantau status verifikasi, dan mendapatkan Kartu Identitas Digital (QR Code).
+2. **Admin Pemerintah Daerah & Petugas Lapangan** untuk memverifikasi kelayakan berkas dan titik koordinat, mencatat riwayat audit pemeriksaan, mengelola data kecamatan/kategori, serta mencetak laporan resmi berkop dinas.
+3. **Masyarakat Umum** untuk mencari produk/lapak UMKM terdekat menggunakan GPS (Algoritma Haversine), menjelajahi katalog, dan melihat peta persebaran resmi.
 
 ### 1.2 Tujuan Produk
 
-1.  Menyediakan sistem pendataan PKL secara digital dan terpusat.
-2.  Memudahkan pedagang mendaftarkan serta memperbarui informasi usaha.
-3.  Membantu admin memeriksa dan mengelola data pedagang.
-4.  Menampilkan persebaran lokasi PKL melalui peta digital.
-5.  Memudahkan masyarakat mencari pedagang berdasarkan nama, wilayah,
-    atau kategori dagangan.
-6.  Menyediakan rekapitulasi data pedagang untuk kebutuhan pemantauan.
+1. Menyediakan basis data pendataan UMKM/PKL Kota Bandar Lampung secara digital dan terpusat.
+2. Memudahkan pedagang mendaftarkan, melengkapi foto usaha, serta memperbarui profil dan titik koordinat lapak secara mandiri.
+3. Menyediakan validasi zonasi berjualan secara otomatis berbasis koordinat geografis (**Zona Hijau, Kuning, dan Merah**) menggunakan algoritma *Ray-Casting Point-in-Polygon*.
+4. Membantu admin pemerintah daerah memeriksa pengajuan, mencatat jejak audit verifikasi (*audit trail*), dan mengelola publikasi lapak layak tayang.
+5. Memudahkan masyarakat menemukan UMKM/PKL terdekat melalui peta digital interaktif, radius jarak GPS (*Haversine Distance*), pencarian kata kunci, dan pratinjau foto lapak layar penuh (*fullscreen lightbox*).
+6. Menyediakan identitas lapak berbasis **QR Code Digital ID** yang dapat dipindai petugas lapangan (Satpol PP/Dinas) untuk validasi keabsahan di lokasi.
+7. Menghasilkan rekapitulasi laporan resmi berkop Pemerintah Kota Bandar Lampung dalam format cetak PDF maupun ekspor CSV.
 
 ### 1.3 Sasaran Produk
 
--   Pemerintah daerah atau instansi terkait yang berwenang melakukan
-    pendataan dan penataan PKL.
--   Pedagang kaki lima di Kota Bandar Lampung.
--   Masyarakat yang membutuhkan informasi lokasi dan jenis dagangan PKL.
+- **Pemerintah Kota Bandar Lampung** (Dinas Koperasi & UMKM serta Satuan Polisi Pamong Praja / Satpol PP) yang berwenang melakukan pendataan, pembinaan, dan penataan kawasan PKL.
+- **Pelaku UMKM dan Pedagang Kaki Lima** yang beroperasi di 20 kecamatan Kota Bandar Lampung.
+- **Masyarakat Umum & Wisatawan** yang membutuhkan informasi lokasi, jam operasional, dan foto produk UMKM/PKL resmi secara cepat melalui desktop maupun smartphone.
+
+---
 
 ## 2. Ruang Lingkup Produk
 
-### 2.1 Cakupan Versi Pertama (MVP)
+### 2.1 Cakupan Versi Terimplementasi (Scope Utama)
 
-Versi pertama aplikasi mencakup:
+Sistem **LAMPUNG MARKET** mencakup fitur-fitur berikut:
 
--   Registrasi dan login pedagang.
--   Pengelolaan profil pedagang dan informasi usaha.
--   Pengajuan data usaha dan lokasi berjualan.
--   Pemeriksaan dan verifikasi data oleh admin.
--   Pengelolaan kategori dagangan.
--   Peta persebaran lokasi pedagang yang telah diverifikasi dan layak
-    dipublikasikan.
--   Pencarian dan filter pedagang.
--   Dashboard admin dan laporan rekapitulasi.
+- **Portal Publik & Landing Page:** Tampilan responsif (desktop & mobile) dengan identitas Pemkot Bandar Lampung & Universitas Teknokrat Indonesia.
+- **Peta Digital Interaktif (WebGIS Leaflet + OpenStreetMap):** Menampilkan pin marker lapak resmi terverifikasi, layer poligon zonasi Perda, kontrol GPS pengguna, dan ringkasan statistik wilayah.
+- **Katalog Pedagang & Pencarian Terdekat:** Pencarian berdasarkan nama usaha/pemilik, filter kategori dagangan, filter 20 kecamatan, serta pengurutan jarak terdekat berbasis HTML5 Geolocation & Algoritma Haversine.
+- **Detail Lapak & Fullscreen Lightbox:** Tampilan rincian usaha lengkap dengan foto lapak yang dapat diperbesar layar penuh (*zoom/fullscreen lightbox*) serta pintasan menuju peta digital.
+- **Registrasi, Autentikasi & Portal Mandiri Pedagang:** Pendaftaran akun usaha, manajemen profil & foto lapak (unggah file langsung), pemilih titik lokasi peta (*Location Picker*) dengan peringatan zonasi real-time, pelacakan status pengajuan, perbaikan data revisi, dan cetak Kartu QR Code Digital ID.
+- **Portal Verifikasi Publik / Satpol PP (`/#/verifikasi/:id`):** Halaman pemindaian QR Code untuk memeriksa keaslian pendaftaran lapak, zonasi hukum, dan tautan navigasi Google Maps langsung dari lapangan.
+- **Command Center Admin:** Dashboard statistik analitik, manajemen antrean verifikasi (Setujui / Minta Perbaikan / Tolak dengan catatan & *audit log*), CRUD data pedagang + upload foto, manajemen kategori dagangan, pemantauan kecamatan, peta kendali admin, serta modul laporan kedinasan (Cetak PDF berkop Pemkot + Ekspor CSV).
 
-### 2.2 Di Luar Cakupan MVP
+### 2.2 Di Luar Cakupan Saat Ini (Out of Scope)
 
-Fitur berikut belum termasuk dalam pengembangan versi pertama:
+Fitur berikut berada di luar ruang lingkup rilis saat ini dan menjadi bahan pengembangan lanjutan:
 
--   Pembayaran retribusi atau pajak secara online.
--   Penerbitan izin usaha atau izin lokasi.
--   Integrasi langsung dengan sistem pemerintahan.
--   Pelacakan pedagang secara real-time.
--   Aplikasi Android atau iOS.
--   Integrasi perangkat Internet of Things (IoT).
--   Analisis menggunakan kecerdasan buatan (AI).
--   Sistem transaksi atau pemesanan makanan.
+- Pembayaran retribusi atau pajak daerah secara daring (*payment gateway*).
+- Sistem pemesanan makanan, keranjang belanja (*e-commerce checkout*), dan transaksi keuangan antar pengguna.
+- Penerbitan dokumen izin usaha hukum secara otomatis (NIB/OSS-RBA).
+- Aplikasi mobile native (Android APK / iOS IPA) terpisah.
+- Integrasi perangkat IoT/sensor lalu lintas real-time.
+
+---
 
 ## 3. Identifikasi Pengguna dan Hak Akses
 
-### 3.1 Admin
+### 3.1 Admin (Petugas Pemerintah Daerah)
 
-Admin merupakan petugas dari instansi yang ditunjuk untuk mengelola
-aplikasi.
+Admin merupakan petugas berwenang dari instansi pengelola (Dinas Koperasi & UMKM) untuk memvalidasi dan mengendalikan data sistem.
 
-Hak akses:
+**Hak Akses:**
+- Masuk ke dashboard melalui peran *Admin Pemkot* (dilindungi oleh `ProtectedRoute` berbasis peran).
+- Melihat ringkasan statistik jumlah UMKM/PKL, distribusi kategori, dan antrean verifikasi.
+- Memeriksa detail pengajuan pendaftaran termasuk NIK, kontak pemilik, foto usaha, dan lokasi poligon zonasi.
+- Mengubah status pengajuan menjadi **Terverifikasi (`terverifikasi`)**, **Perlu Perbaikan (`revisi`)**, atau **Ditolak (`ditolak`)** beserta catatan resmi dan pencatatan *audit log*.
+- Menambah, mengubah, menghapus data pedagang (termasuk unggah foto) serta mengatur visibilitas publik (`isPublic`).
+- Mengelola daftar kategori dagangan dan memantau cakupan wilayah kecamatan.
+- Mengakses peta sebaran seluruh lapak (termasuk yang menunggu/ditolak) beserta layer zonasi Perda.
+- Mengunduh data CSV dan mencetak Laporan Rekapitulasi Resmi berkop Dinas.
 
--   Login ke dashboard admin.
--   Melihat statistik dan data pedagang.
--   Memeriksa pengajuan pendaftaran.
--   Menyetujui, menolak, atau meminta perbaikan data.
--   Mengelola kategori dagangan.
--   Melihat dan mengelola informasi wilayah.
--   Memantau lokasi pedagang melalui peta.
--   Membuat dan mengunduh laporan.
--   Mengelola status publikasi data.
+### 3.2 Pedagang (Pelaku UMKM / PKL)
 
-### 3.2 Pedagang
+Pedagang adalah pemilik usaha yang mendaftarkan lapaknya ke dalam basis data resmi.
 
-Pedagang merupakan pengguna yang mendaftarkan dan mengelola informasi
-usaha miliknya.
+**Hak Akses:**
+- Mendaftar akun baru (`/register`) dan masuk ke portal pedagang (`/login`).
+- Mengelola profil pemilik, deskripsi usaha, jam operasional, dan foto lapak/produk.
+- Menentukan titik koordinat lokasi lapak pada peta interaktif dengan umpan balik langsung status zonasi (*Zona Hijau, Kuning, Merah, atau Reguler*).
+- Memantau progres status verifikasi pengajuan dan membaca catatan revisi dari admin.
+- Mengirimkan ulang perbaikan data apabila status pengajuan memerlukan revisi.
+- Mencetak/mengunduh **Kartu Identitas Digital & QR Code** resmi apabila lapak sudah berstatus *Terverifikasi*.
 
-Hak akses:
+### 3.3 Masyarakat & Petugas Lapangan (Publik)
 
--   Membuat akun dan login.
--   Mengisi identitas pedagang.
--   Mengisi informasi usaha.
--   Memilih kategori dagangan.
--   Menentukan titik lokasi berjualan pada peta.
--   Mengunggah foto usaha.
--   Melihat status pengajuan.
--   Memperbaiki data apabila diminta admin.
--   Memperbarui informasi usaha.
+Masyarakat dan petugas lapangan (seperti Satpol PP) dapat mengakses informasi publik tanpa harus membuat akun.
 
-### 3.3 Masyarakat
+**Hak Akses:**
+- Mengakses halaman Beranda, Peta Digital PKL (`/peta`), dan Katalog Pedagang (`/katalog`).
+- Mengaktifkan lokasi GPS perangkat untuk mengurutkan pedagang terdekat berdasarkan jarak (*Haversine*).
+- Mencari dan memfilter lapak berdasarkan nama usaha, kategori, dan kecamatan.
+- Membuka modal detail lapak yang sudah terverifikasi & diizinkan publik, termasuk memperbesar foto produk ke mode layar penuh (*fullscreen*).
+- Memindai QR Code lapak untuk membuka Portal Verifikasi Resmi (`/#/verifikasi/:id`).
 
-Masyarakat merupakan pengguna umum yang mengakses informasi publik tanpa
-harus membuat akun.
-
-Hak akses:
-
--   Melihat peta lokasi PKL.
--   Mencari pedagang berdasarkan nama.
--   Memfilter pedagang berdasarkan kategori atau wilayah.
--   Melihat detail informasi usaha yang telah dipublikasikan.
+---
 
 ## 4. Kebutuhan Fungsional
 
 ### 4.1 Fitur Admin
 
-  -----------------------------------------------------------------------
-  ID                      Fitur                   Deskripsi
-  ----------------------- ----------------------- -----------------------
-  ADM-01                  Login Admin             Admin masuk menggunakan
-                                                  akun yang terdaftar.
-
-  ADM-02                  Dashboard               Menampilkan ringkasan
-                                                  jumlah pedagang,
-                                                  pengajuan, dan status
-                                                  verifikasi.
-
-  ADM-03                  Data Pedagang           Admin melihat,
-                                                  menambah, mengubah, dan
-                                                  mengelola data
-                                                  pedagang.
-
-  ADM-04                  Verifikasi Data         Admin memeriksa
-                                                  kelengkapan data dan
-                                                  menentukan status
-                                                  pengajuan.
-
-  ADM-05                  Kategori Dagangan       Admin mengelola
-                                                  kategori jenis
-                                                  dagangan.
-
-  ADM-06                  Data Wilayah            Admin mengelola
-                                                  referensi kecamatan dan
-                                                  kelurahan yang
-                                                  digunakan sistem.
-
-  ADM-07                  Peta PKL                Admin melihat
-                                                  persebaran lokasi
-                                                  pedagang.
-
-  ADM-08                  Laporan                 Admin melihat dan
-                                                  mengunduh rekapitulasi
-                                                  data pedagang.
-
-  ADM-09                  Publikasi Data          Admin mengatur data
-                                                  usaha yang dapat
-                                                  ditampilkan kepada
-                                                  masyarakat.
-  -----------------------------------------------------------------------
+| ID | Fitur | Deskripsi |
+| :--- | :--- | :--- |
+| **ADM-01** | Login & Proteksi Rute Admin | Autentikasi peran admin dengan JWT/session token dan proteksi rute `ProtectedRoute`. |
+| **ADM-02** | Dashboard Command Center | Menampilkan KPI total pedagang, jumlah terverifikasi, antrean menunggu, dan grafik ringkas. |
+| **ADM-03** | Verifikasi & Audit Trail | Memeriksa berkas, menetapkan status (`terverifikasi`, `revisi`, `ditolak`), menyimpan catatan, dan mencatat jejak audit ke tabel `audit_logs`. |
+| **ADM-04** | Manajemen Data Pedagang | CRUD data lapak oleh admin, termasuk pengunggahan foto langsung (Base64/file input) dan pengaturan flag `isPublic`. |
+| **ADM-05** | Manajemen Kategori Dagangan | Menambah, memperbarui, dan menghapus kategori usaha UMKM/PKL. |
+| **ADM-06** | Pemantauan Wilayah Kecamatan | Melihat daftar 20 kecamatan di Kota Bandar Lampung beserta sebaran jumlah pedagang. |
+| **ADM-07** | Peta Pengawasan Spasial | Memantau seluruh titik koordinat pedagang lintas status dan meninjau kepatuhan terhadap poligon zonasi Perda. |
+| **ADM-08** | Laporan Kedinasan Resmi | Menampilkan preview dokumen resmi berkop Pemerintah Kota Bandar Lampung, tombol Cetak/Simpan PDF (`window.print()`), dan ekspor CSV. |
 
 ### 4.2 Fitur Pedagang
 
-  -----------------------------------------------------------------------
-  ID                      Fitur                   Deskripsi
-  ----------------------- ----------------------- -----------------------
-  PKL-01                  Registrasi              Pedagang membuat akun
-                                                  menggunakan informasi
-                                                  yang diperlukan.
+| ID | Fitur | Deskripsi |
+| :--- | :--- | :--- |
+| **PKL-01** | Registrasi Usaha Baru | Pendaftaran akun pedagang sekaligus input data awal lapak dan lokasi awal. |
+| **PKL-02** | Login & Ganti Kata Sandi | Masuk menggunakan email/nomor HP dan fitur pembaruan kata sandi pada header portal. |
+| **PKL-03** | Dashboard Mandiri Pedagang | Ringkasan status verifikasi, peringatan catatan perbaikan admin, dan akses cepat ke menu profil/lokasi/QR Code. |
+| **PKL-04** | Profil, Foto & Info Usaha | Pengelolaan nama usaha, pemilik, kategori, deskripsi, jam operasional, dan foto produk. |
+| **PKL-05** | Location Picker + Geofencing | Penentuan titik koordinat klik-pada-peta atau GPS perangkat dengan peringatan langsung Zona Hijau/Kuning/Merah. |
+| **PKL-06** | Pelacakan Status & Revisi | Pelacakan tahapan 3 langkah (Pengajuan -> Pemeriksaan -> Publikasi) serta form pengajuan ulang jika berstatus `revisi`. |
+| **PKL-07** | Kartu Identitas & QR Code | Pembuatan kartu identitas digital siap cetak berisi QR Code yang terhubung ke halaman `/#/verifikasi/:id`. |
 
-  PKL-02                  Login                   Pedagang masuk ke akun
-                                                  masing-masing.
+### 4.3 Fitur Masyarakat & Publik
 
-  PKL-03                  Profil Pedagang         Pedagang mengisi dan
-                                                  memperbarui identitas.
+| ID | Fitur | Deskripsi |
+| :--- | :--- | :--- |
+| **PUB-01** | Beranda & Statistik Ringkas | Halaman utama informatif dengan latar belakang ikon Tugu Gajah Bandar Lampung, cuplikan peta, dan 4 lapak unggulan. |
+| **PUB-02** | Peta Digital & Layer Zonasi | Peta interaktif Leaflet dengan toggle poligon Zona Hijau, Kuning, dan Merah serta kontrol fokus kota dan layar penuh. |
+| **PUB-03** | Katalog, Pencarian & Filter | Katalog seluruh lapak publik dengan filter kategori, kecamatan, dan pencarian kata kunci. |
+| **PUB-04** | Sorting Jarak GPS (Haversine) | Pengurutan otomatis lapak berdasarkan jarak terdekat dari koordinat GPS pengguna beserta label jarak (`m` / `km`). |
+| **PUB-05** | Detail Lapak & Lightbox Foto | Modal informasi publik (tanpa membocorkan NIK/kontak pribadi) lengkap dengan fitur klik untuk memperbesar foto layar penuh. |
+| **PUB-06** | Portal Verifikasi Satpol PP | Halaman publik `/#/verifikasi/:id` untuk memvalidasi keaslian QR Code lapak dan melihat rute Google Maps. |
 
-  PKL-04                  Informasi Usaha         Pedagang mengisi nama
-                                                  usaha, kategori, dan
-                                                  deskripsi singkat.
+---
 
-  PKL-05                  Lokasi Usaha            Pedagang menentukan
-                                                  titik lokasi berjualan
-                                                  pada peta.
+## 5. Alur Proses Bisnis & Algoritma Spasial
 
-  PKL-06                  Foto Usaha              Pedagang mengunggah
-                                                  foto usaha sesuai
-                                                  ketentuan aplikasi.
+### 5.1 Alur Pendaftaran hingga Publikasi Pedagang
 
-  PKL-07                  Status Pengajuan        Pedagang melihat status
-                                                  pemeriksaan data.
+1. Pedagang membuka website **LAMPUNG MARKET** dan memilih **Daftar Usaha Baru** (`/register`).
+2. Pedagang mengisi identitas pemilik, informasi usaha, kategori, alamat, dan memilih titik koordinat di peta.
+3. Saat titik dipilih, sistem menjalankan **Ray-Casting Algorithm** untuk mengecek poligon zonasi dan menampilkan peringatan jika titik berada di Zona Merah/Kuning/Hijau.
+4. Data tersimpan dengan status awal `menunggu` (`isPublic = false`).
+5. Admin masuk ke **Antrean Verifikasi** (`/admin/verifikasi`), meninjau kelengkapan berkas, foto, dan kesesuaian zonasi.
+6. Admin menetapkan keputusan:
+   - **Terverifikasi:** Data ditandai sah, catatan audit direkam, dan jika diizinkan publik (`isPublic = true`), lapak langsung tampil di Peta Digital dan Katalog Masyarakat. Pedagang kini dapat mencetak **QR Code Digital ID**.
+   - **Perlu Perbaikan (`revisi`):** Admin menulis catatan alasan perbaikan. Pedagang menerima notifikasi kotak kuning di dashboard untuk memperbaiki data dan mengirim ulang.
+   - **Ditolak (`ditolak`):** Admin menolak pengajuan (misalnya karena menempati Zona Merah steril PKL) disertai catatan resmi.
 
-  PKL-08                  Perbaikan Data          Pedagang memperbaiki
-                                                  data berdasarkan
-                                                  catatan admin.
-  -----------------------------------------------------------------------
+### 5.2 Algoritma Spasial Inti (`src/lib/geo.ts`)
 
-### 4.3 Fitur Masyarakat
+1. **Algoritma Haversine (Pencarian Terdekat):**
+   Digunakan untuk menghitung jarak geodesik lingkaran besar antara posisi GPS pengguna $(\phi_1, \lambda_1)$ dengan koordinat lapak $(\phi_2, \lambda_2)$ menggunakan jari-jari bumi $R = 6.371\text{ km}$:
+   $$d = 2R \cdot \text{atan2}\left(\sqrt{a}, \sqrt{1-a}\right), \quad a = \sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta\lambda}{2}\right)$$
+2. **Ray-Casting Algorithm (Point-in-Polygon Geofencing):**
+   Menembakkan sinar horizontal dari titik koordinat lapak ke poligon batas zonasi Kota Bandar Lampung. Jumlah perpotongan sisi poligon ganjil menandakan titik berada di dalam zona tersebut:
+   - **Zona Merah:** Bundaran Gajah & Protokol Raden Intan (Perda No. 01/2018 — kawasan steril bebas PKL).
+   - **Zona Kuning:** Koridor Jl. Cut Nyak Dien & Kaliawi (operasional terbatas 16:30–23:00 WIB).
+   - **Zona Hijau:** Sentra Kuliner PKOR Way Halim & Sentra Olahraga Stadion Pahoman (kawasan binaan resmi Pemkot).
 
-  -----------------------------------------------------------------------
-  ID                      Fitur                   Deskripsi
-  ----------------------- ----------------------- -----------------------
-  PUB-01                  Peta Lokasi             Menampilkan lokasi
-                                                  pedagang yang telah
-                                                  disetujui untuk
-                                                  dipublikasikan.
-
-  PUB-02                  Pencarian               Mencari pedagang
-                                                  berdasarkan nama atau
-                                                  nama usaha.
-
-  PUB-03                  Filter Kategori         Menyaring pedagang
-                                                  berdasarkan jenis
-                                                  dagangan.
-
-  PUB-04                  Filter Wilayah          Menyaring pedagang
-                                                  berdasarkan kecamatan
-                                                  atau kelurahan.
-
-  PUB-05                  Detail Usaha            Menampilkan informasi
-                                                  usaha yang ditetapkan
-                                                  sebagai informasi
-                                                  publik.
-  -----------------------------------------------------------------------
-
-## 5. Alur Proses Bisnis
-
-### 5.1 Alur Pendaftaran Pedagang
-
-1.  Pedagang membuka website Smart Street Vendor.
-2.  Pedagang membuat akun.
-3.  Pedagang login ke dalam aplikasi.
-4.  Pedagang mengisi identitas dan informasi usaha.
-5.  Pedagang memilih kategori dagangan.
-6.  Pedagang menentukan lokasi berjualan pada peta.
-7.  Pedagang mengunggah foto usaha jika diperlukan.
-8.  Pedagang mengirim pengajuan.
-9.  Admin memeriksa data yang masuk.
-10. Admin menyetujui, menolak, atau meminta perbaikan data.
-11. Pedagang melihat hasil pemeriksaan melalui akun.
-12. Data yang disetujui dan diizinkan untuk dipublikasikan ditampilkan
-    pada peta publik.
-
-### 5.2 Alur Verifikasi Admin
-
-1.  Admin login ke dashboard.
-2.  Admin membuka daftar pengajuan pedagang.
-3.  Admin memeriksa identitas, informasi usaha, kategori, dan lokasi.
-4.  Admin memilih salah satu hasil pemeriksaan: disetujui, ditolak, atau
-    perlu perbaikan.
-5.  Admin menambahkan catatan apabila diperlukan.
-6.  Sistem menyimpan status dan waktu pemeriksaan.
-7.  Pedagang dapat melihat status dan catatan tersebut.
-
-### 5.3 Alur Pencarian oleh Masyarakat
-
-1.  Masyarakat membuka halaman peta PKL.
-2.  Sistem menampilkan lokasi usaha yang dipublikasikan.
-3.  Masyarakat mencari nama pedagang atau memilih kategori.
-4.  Masyarakat dapat menerapkan filter wilayah.
-5.  Masyarakat memilih penanda lokasi pada peta.
-6.  Sistem menampilkan detail usaha yang bersifat publik.
+---
 
 ## 6. Aturan Bisnis
 
-1.  Pedagang harus memiliki akun untuk mengajukan data usaha.
-2.  Setiap akun pedagang hanya dapat mengelola data yang menjadi hak
-    aksesnya.
-3.  Data usaha harus memiliki nama usaha dan kategori dagangan.
-4.  Lokasi usaha harus dilengkapi alamat atau keterangan lokasi serta
-    koordinat apabila menggunakan peta.
-5.  Setiap pengajuan harus melalui proses pemeriksaan admin.
-6.  Admin dapat menyetujui, menolak, atau meminta perbaikan data.
-7.  Pedagang dapat memperbaiki pengajuan berdasarkan catatan admin.
-8.  Data yang belum disetujui tidak ditampilkan pada peta publik.
-9.  Data yang telah disetujui belum tentu otomatis layak dipublikasikan;
-    admin harus memastikan informasi tersebut memang boleh ditampilkan.
-10. Perubahan informasi lokasi harus diperiksa kembali oleh admin.
-11. Sistem menyimpan riwayat status pemeriksaan agar perubahan dapat
-    ditelusuri.
-12. Status verifikasi aplikasi bukan merupakan izin resmi untuk
-    berjualan dan tidak menggantikan proses perizinan atau penetapan
-    lokasi oleh instansi berwenang.
+1. Pedagang wajib memiliki akun terdaftar untuk mengajukan dan mengelola data lapaknya sendiri.
+2. Setiap pengajuan baru maupun perubahan lokasi krusial wajib diverifikasi oleh admin sebelum dipublikasikan ke masyarakat.
+3. Hanya lapak dengan `status === 'terverifikasi'` dan `isPublic === true` yang muncul pada Beranda, Katalog Publik, dan Peta Digital Publik.
+4. Informasi sensitif seperti NIK dan nomor telepon pribadi pedagang dirahasiakan dari tampilan publik demi perlindungan data pribadi (UU PDP / kebijakan privasi aplikasi).
+5. Setiap perubahan status verifikasi wajib direkam pada `audit_logs` beserta nama petugas, status sebelumnya, status baru, catatan, dan stempel waktu.
+6. Kartu QR Code Digital ID hanya diterbitkan untuk lapak dengan status terverifikasi resmi.
+
+---
 
 ## 7. Rancangan Data dan Database
 
-Database versi pertama menggunakan MySQL. Rancangan tabel awal adalah
-sebagai berikut.
+Sistem menggunakan **SQLite (`sql.js`)** pada sisi backend Express (`server/db.js`) dengan dukungan sinkronisasi dan fallback *client-side storage* (`localStorage`) pada mode deployment statis/serverless agar aplikasi tetap berjalan lancar dan responsif.
 
-  -----------------------------------------------------------------------
-  Nama Tabel                          Fungsi
-  ----------------------------------- -----------------------------------
-  users                               Menyimpan akun, email, password,
-                                      dan peran pengguna.
+| Nama Tabel | Fungsi & Kolom Utama |
+| :--- | :--- |
+| **`users`** | Menyimpan data autentikasi (`id`, `name`, `email`, `phone`, `password_hash`, `role` [`admin`/`pedagang`], `vendor_id`, `created_at`, `updated_at`). |
+| **`vendors`** | Menyimpan profil pemilik & lapak (`id`, `user_id`, `nik`, `owner_name`, `phone`, `business_name`, `category`, `description`, `operating_hours`, `address`, `district`, `sub_district`, `latitude`, `longitude`, `photo_url`, `status`, `is_public`, `notes`, `submitted_at`, `verified_at`, `verified_by`). |
+| **`categories`** | Menyimpan daftar kategori usaha (`id`, `name`, `description`). |
+| **`audit_logs`** | Menyimpan jejak audit verifikasi (`id`, `vendor_id`, `action`, `previous_status`, `new_status`, `notes`, `actor_name`, `actor_id`, `created_at`). |
+| **Data Referensi Spasial & Wilayah** | Daftar 20 Kecamatan Kota Bandar Lampung (`src/lib/data.ts`) serta data poligon `BANDAR_LAMPUNG_ZONES` (`src/lib/geo.ts`). |
 
-  vendors                             Menyimpan identitas pedagang.
-
-  businesses                          Menyimpan informasi usaha dan
-                                      kategori dagangan.
-
-  categories                          Menyimpan daftar kategori dagangan.
-
-  locations                           Menyimpan alamat dan koordinat
-                                      lokasi usaha.
-
-  verifications                       Menyimpan status, catatan, petugas,
-                                      dan waktu verifikasi.
-
-  vendor_photos                       Menyimpan referensi foto usaha.
-
-  districts                           Menyimpan referensi wilayah
-                                      kecamatan dan kelurahan.
-  -----------------------------------------------------------------------
-
-### 7.1 Gambaran Relasi Data
-
--   Satu akun pedagang terhubung dengan data pedagang.
--   Data pedagang terhubung dengan informasi usaha.
--   Setiap usaha memiliki kategori dagangan.
--   Informasi usaha terhubung dengan lokasi berjualan.
--   Pengajuan pedagang dapat memiliki beberapa catatan atau riwayat
-    verifikasi.
--   Data usaha dapat memiliki beberapa foto.
--   Data pedagang dapat dihubungkan dengan referensi wilayah.
-
-Struktur ini merupakan rancangan awal. Kardinalitas dan kebutuhan tabel
-dapat disesuaikan saat desain database rinci dibuat.
-
-### 7.2 Data yang Dicatat
-
-**Data pedagang:** - Nama lengkap. - Nomor kontak. - Informasi akun. -
-Wilayah tempat tinggal jika diperlukan.
-
-**Data usaha:** - Nama usaha. - Kategori dagangan. - Deskripsi usaha. -
-Alamat atau keterangan lokasi. - Kecamatan dan kelurahan. - Latitude dan
-longitude. - Foto usaha. - Status pengajuan.
-
-Informasi pribadi seperti nomor kontak dan data identitas tidak
-ditampilkan secara terbuka kepada masyarakat.
+---
 
 ## 8. Kebutuhan Nonfungsional
 
-  -----------------------------------------------------------------------
-  Aspek                               Kebutuhan
-  ----------------------------------- -----------------------------------
-  Keamanan                            Password harus disimpan menggunakan
-                                      mekanisme hashing yang aman.
+| Aspek | Kebutuhan Terimplementasi |
+| :--- | :--- |
+| **Keamanan Autentikasi** | Password di-hash menggunakan `bcryptjs`; sesi backend menggunakan JSON Web Token (`jsonwebtoken`); proteksi rute berdasarkan peran (`ProtectedRoute`). |
+| **Privasi Data** | Pemisahan tampilan data publik vs admin; kontak & NIK hanya terlihat oleh admin dan pemilik akun. |
+| **Desain Responsif** | Antarmuka dibangun dengan Tailwind CSS agar optimal di layar Desktop, Tablet, maupun Smartphone (termasuk mode Desktop Site di browser HP tanpa overflow horizontal). |
+| **Keandalan Mode Offline/Serverless** | Lapisan `src/lib/api.ts` dan `src/lib/store.ts` memiliki mekanisme fallback otomatis apabila backend REST API tidak tersedia (misalnya saat diakses pada hosting frontend Vercel). |
+| **Kinerja & Aksesibilitas** | Bundle dibangun dengan Vite menghasilkan aset terkompresi gzip; validasi tipe statis menggunakan TypeScript strict (`tsc --noEmit`). |
+| **Verifikasi Kualitas** | Tersedia test suite otomatis (`test_business_logic.cjs`) yang memverifikasi integritas aset, aturan publikasi katalog, akurasi formula Haversine, dan algoritma Ray-Casting. |
 
-  Hak Akses                           Admin, pedagang, dan masyarakat
-                                      memiliki hak akses berbeda.
+---
 
-  Privasi                             Data pribadi hanya dapat diakses
-                                      oleh pihak yang berwenang.
+## 9. Teknologi & Arsitektur Sistem
 
-  Responsif                           Website dapat digunakan melalui
-                                      komputer, tablet, dan smartphone.
+| Lapisan | Teknologi | Kegunaan |
+| :--- | :--- | :--- |
+| **Frontend Framework** | React 18 + TypeScript + Vite | Membangun Single Page Application (SPA) yang cepat, modular, dan *type-safe*. |
+| **Styling & Ikon** | Tailwind CSS + Lucide React | Desain UI/UX Smart City konsisten, responsif, serta ikonografi modern. |
+| **Pemetaan (WebGIS)** | Leaflet.js + OpenStreetMap | Render peta interaktif, custom marker status, poligon zonasi, dan GPS tracking. |
+| **Backend API** | Node.js + Express 5 | Layanan REST API (`/api/auth`, `/api/vendors`, `/api/categories`, `/api/health`). |
+| **Database & Security** | SQLite (`sql.js`), `bcryptjs`, `jsonwebtoken` | Penyimpanan relasional ringan tanpa ketergantungan server eksternal serta enkripsi kata sandi & token sesi. |
+| **Deployment & Versioning** | GitHub + Vercel (`vercel.json`) | Hosting produksi HTTPS berkelanjutan (*Continuous Deployment*) untuk frontend aplikasi. |
 
-  Kemudahan Penggunaan                Navigasi dan formulir dibuat
-                                      sederhana dan mudah dipahami.
+---
 
-  Kinerja                             Halaman, pencarian, dan data peta
-                                      dapat dimuat secara wajar.
+## 10. Daftar Rute & Halaman Aplikasi
 
-  Validasi                            Sistem memeriksa format dan
-                                      kelengkapan input.
+### 10.1 Halaman Publik
+- `/` — Beranda Publik (`HomePage`)
+- `/#/katalog` — Katalog & Pencarian Terdekat (`KatalogPage`)
+- `/#/peta` — Peta Digital PKL & Zonasi (`PublicMapPage`)
+- `/#/login` — Login Multi-Peran Pedagang & Admin (`LoginPage`)
+- `/#/register` — Pendaftaran Usaha Baru (`RegisterPage`)
+- `/#/verifikasi/:id` — Portal Verifikasi QR Code Satpol PP (`PublicVerificationPage`)
 
-  Backup                              Database dicadangkan secara
-                                      berkala.
+### 10.2 Halaman Pedagang (Protected: `pedagang`)
+- `/#/pedagang/dashboard` — Dashboard Mandiri Pedagang & QR Code ID (`PedagangDashboard`)
+- `/#/pedagang/profil` — Edit Profil, Foto & Data Usaha (`PedagangProfilePage`)
+- `/#/pedagang/lokasi` — Pemilih Titik Koordinat & Cek Zonasi (`PedagangLocationPage`)
+- `/#/pedagang/status` — Pelacakan Status & Pengajuan Revisi (`PedagangStatusPage`)
 
-  Kompatibilitas                      Website mendukung browser modern.
-  -----------------------------------------------------------------------
+### 10.3 Halaman Admin (Protected: `admin`)
+- `/#/admin/dashboard` — Dashboard Command Center Admin (`AdminDashboard`)
+- `/#/admin/verifikasi` — Pemeriksaan Berkas & Keputusan Verifikasi (`AdminVerificationPage`)
+- `/#/admin/pedagang` — Manajemen Data Pedagang (`AdminVendorsPage`)
+- `/#/admin/kategori` — Manajemen Kategori Dagangan (`AdminCategoriesPage`)
+- `/#/admin/wilayah` — Pemantauan Kecamatan Bandar Lampung (`AdminDistrictsPage`)
+- `/#/admin/peta` — Peta Pengawasan Admin (`AdminMapPage`)
+- `/#/admin/laporan` — Laporan Resmi Berkop Dinas & Ekspor CSV (`AdminReportPage`)
 
-## 9. Teknologi yang Digunakan
+---
 
-  -----------------------------------------------------------------------
-  Komponen                Teknologi               Kegunaan
-  ----------------------- ----------------------- -----------------------
-  Frontend                HTML, CSS, Bootstrap    Membangun tampilan
-                                                  website.
+## 11. Kriteria Keberhasilan & Pengujian
 
-  Interaksi               JavaScript              Mengatur interaksi
-                                                  halaman.
+Sistem dinyatakan memenuhi standar kelayakan fungsional dan akademis berdasarkan pengujian otomatis (`test_business_logic.cjs`) dengan hasil **15/15 lulus**:
+1. Ketersediaan aset resmi Pemerintah Kota Bandar Lampung dan Universitas Teknokrat Indonesia.
+2. Hanya pedagang berstatus `terverifikasi` dan `isPublic = true` yang tampil pada katalog dan peta publik.
+3. Pencarian nama usaha/pemilik, filter kategori, dan filter kecamatan bekerja akurat.
+4. Perhitungan jarak Haversine tervalidasi akurat (contoh uji: jarak Tugu Adipura ke PKOR Way Halim terhitung `4.70 km`).
+5. Deteksi *Point-in-Polygon* (Ray-Casting) berhasil mengidentifikasi titik Bundaran Gajah berada di dalam **Zona Merah** dan titik PKOR berada di luar Zona Merah.
+6. Kompilasi TypeScript (`tsc --noEmit`) dan build produksi Vite (`vite build`) berjalan bersih tanpa galat.
 
-  Backend                 PHP dengan Laravel      Mengelola proses dan
-                                                  logika aplikasi.
+---
 
-  Database                MySQL                   Menyimpan data
-                                                  aplikasi.
-
-  Peta                    Leaflet.js              Menampilkan peta dan
-                                                  penanda lokasi.
-
-  Peta Dasar              OpenStreetMap           Menyediakan data peta
-                                                  dasar.
-
-  Server Lokal            XAMPP atau lingkungan   Menjalankan aplikasi
-                          PHP yang sesuai         selama pengembangan.
-  -----------------------------------------------------------------------
-
-## 10. Gambaran Arsitektur Sistem
-
-1.  Pengguna mengakses aplikasi melalui browser.
-2.  Frontend menampilkan halaman sesuai peran pengguna.
-3.  Backend Laravel memproses permintaan dan memeriksa hak akses.
-4.  MySQL menyimpan serta menyediakan data aplikasi.
-5.  Leaflet.js menampilkan peta dan titik koordinat yang diperoleh dari
-    database.
-6.  Masyarakat hanya menerima informasi yang telah ditetapkan sebagai
-    informasi publik.
-
-## 11. Ruang Lingkup MVP
-
-Fitur yang wajib diselesaikan pada versi pertama:
-
--   [ ] Registrasi dan login pedagang.
--   [ ] Login admin.
--   [ ] Dashboard admin.
--   [ ] Pengelolaan data pedagang.
--   [ ] Pengelolaan kategori dagangan.
--   [ ] Formulir pendaftaran usaha.
--   [ ] Penentuan titik lokasi pada peta.
--   [ ] Unggah foto usaha.
--   [ ] Verifikasi dan catatan perbaikan.
--   [ ] Peta lokasi PKL untuk masyarakat.
--   [ ] Pencarian dan filter pedagang.
--   [ ] Laporan rekapitulasi data.
-
-Fitur di luar daftar MVP dapat dipertimbangkan untuk pengembangan
-berikutnya setelah fungsi utama berjalan dengan baik.
-
-## 12. Rancangan Halaman Aplikasi
-
-### 12.1 Halaman Publik
-
--   Landing page.
--   Halaman peta persebaran PKL.
--   Halaman pencarian pedagang.
--   Halaman detail usaha.
--   Halaman login dan registrasi.
-
-### 12.2 Halaman Pedagang
-
--   Dashboard pedagang.
--   Profil pedagang.
--   Formulir data usaha.
--   Formulir penentuan lokasi.
--   Unggah foto usaha.
--   Halaman status pengajuan.
--   Halaman perbaikan data.
-
-### 12.3 Halaman Admin
-
--   Dashboard admin.
--   Daftar pedagang.
--   Detail data pedagang.
--   Daftar pengajuan.
--   Halaman verifikasi.
--   Pengelolaan kategori.
--   Pengelolaan wilayah.
--   Peta persebaran PKL.
--   Halaman laporan.
-
-## 13. Kriteria Keberhasilan
-
-MVP dinyatakan memenuhi kebutuhan apabila:
-
-1.  Pedagang dapat membuat akun dan login.
-2.  Pedagang dapat mengirim data usaha beserta lokasi.
-3.  Admin dapat melihat dan memeriksa pengajuan.
-4.  Admin dapat menyetujui, menolak, atau meminta perbaikan.
-5.  Pedagang dapat melihat status pengajuan.
-6.  Lokasi usaha yang dipublikasikan dapat ditampilkan pada peta.
-7.  Masyarakat dapat mencari dan memfilter informasi pedagang.
-8.  Admin dapat melihat dan mengunduh laporan.
-9.  Hak akses setiap jenis pengguna berjalan sesuai ketentuan.
-10. Informasi pribadi pedagang tidak terbuka kepada pengguna publik
-    tanpa dasar dan persetujuan yang sesuai.
-
-## 14. Rencana Pengembangan
-
-Estimasi pengembangan awal selama 30 hari.
-
-  Tahap   Kegiatan                                  Estimasi
-  ------- ----------------------------------------- -------------
-  1       Analisis kebutuhan dan finalisasi PRD     Hari 1--3
-  2       Desain UI/UX dan database                 Hari 4--7
-  3       Persiapan proyek dan autentikasi          Hari 8--11
-  4       Pengembangan modul admin                  Hari 12--16
-  5       Pengembangan modul pedagang               Hari 17--20
-  6       Integrasi peta digital                    Hari 21--23
-  7       Pengembangan halaman publik dan laporan   Hari 24--26
-  8       Pengujian dan perbaikan                   Hari 27--29
-  9       Finalisasi dan dokumentasi                Hari 30
-
-Jadwal dapat berubah sesuai kemampuan tim, kompleksitas implementasi,
-dan hasil pengujian.
-
-## 15. Risiko dan Mitigasi
-
-  -----------------------------------------------------------------------
-  Risiko                              Mitigasi
-  ----------------------------------- -----------------------------------
-  Koordinat lokasi tidak tepat        Sediakan pemilihan titik pada peta
-                                      dan pemeriksaan admin.
-
-  Data pedagang ganda                 Terapkan validasi dan pemeriksaan
-                                      data sebelum persetujuan.
-
-  Foto berukuran terlalu besar        Batasi ukuran dan jenis file
-                                      unggahan.
-
-  Penyalahgunaan akun                 Terapkan autentikasi, hashing
-                                      password, dan pembatasan hak akses.
-
-  Peta tidak dapat dimuat             Tampilkan pesan kesalahan dan
-                                      informasi alamat sebagai
-                                      alternatif.
-
-  Data pribadi tersebar               Terapkan pembatasan akses dan
-                                      pemilahan data publik.
-
-  Data tidak diperbarui               Sediakan fitur pembaruan data dan
-                                      pemeriksaan berkala.
-  -----------------------------------------------------------------------
-
-## 16. Asumsi dan Ketergantungan
-
-1.  Proyek versi pertama merupakan prototipe aplikasi berbasis web.
-2.  Data pedagang untuk pengembangan dan pengujian dapat menggunakan
-    data simulasi.
-3.  Penerapan nyata membutuhkan koordinasi dengan instansi pemerintah
-    daerah yang berwenang.
-4.  Data wilayah harus menggunakan referensi administratif yang benar
-    dan diperiksa sebelum dimasukkan ke sistem.
-5.  Penggunaan peta digital membutuhkan koneksi internet ketika
-    mengambil peta dasar dari penyedia layanan.
-6.  Ketersediaan dan ketentuan penggunaan layanan peta mengikuti
-    kebijakan penyedianya.
-7.  Aplikasi tidak menentukan legalitas lokasi berjualan secara
-    otomatis.
-
-## 17. Pengembangan Selanjutnya
-
-Setelah MVP berhasil dibuat dan diuji, fitur berikut dapat
-dipertimbangkan:
-
--   Notifikasi perubahan status pengajuan.
--   Riwayat perubahan data usaha.
--   Ekspor laporan ke Excel atau PDF.
--   Statistik persebaran PKL berdasarkan wilayah.
--   Pengelolaan beberapa usaha dalam satu akun.
--   Modul pendataan dan pemantauan lokasi oleh petugas lapangan.
--   Integrasi dengan layanan pemerintah apabila telah memperoleh
-    persetujuan dan akses resmi.
-
-## 18. Penutup
-
-Smart Street Vendor merupakan rancangan sistem informasi berbasis web
-yang bertujuan membantu pendataan, pengelolaan, dan pemetaan pedagang
-kaki lima di Kota Bandar Lampung. Aplikasi ini menyediakan layanan bagi
-admin pemerintah daerah, pedagang, dan masyarakat melalui fitur yang
-disesuaikan dengan kebutuhan masing-masing pengguna.
-
-Pengembangan tahap pertama difokuskan pada pendaftaran pedagang,
-pengelolaan informasi usaha, verifikasi data, pemetaan lokasi,
-pencarian, dan laporan. Dengan ruang lingkup yang terarah, aplikasi
-diharapkan dapat dikembangkan secara bertahap, diuji menggunakan data
-simulasi, dan selanjutnya dievaluasi bersama calon pengguna serta
-instansi terkait.
-
-------------------------------------------------------------------------
-
-**Akhir Dokumen PRD Smart Street Vendor --- Versi 1.0**
+**Akhir Dokumen PRD LAMPUNG MARKET — Versi 2.0**
