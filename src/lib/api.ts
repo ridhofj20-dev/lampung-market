@@ -19,60 +19,150 @@ interface StoredUserAccount extends User {
   passwordHash: string;
 }
 
-// Akun bawaan terenkripsi (fallback untuk lingkungan static seperti Vercel atau saat server offline)
-const DEFAULT_ACCOUNTS: StoredUserAccount[] = [
+interface DefaultAccountSeed {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: Role;
+  vendorId?: string;
+  plainPassword: string;
+}
+
+const DEFAULT_ACCOUNT_SEEDS: DefaultAccountSeed[] = [
   {
     id: 'admin-1',
     name: 'Petugas Administrator Pemkot',
     email: 'admin@bandarlampungkota.go.id',
-    phone: '08117210001',
+    phone: '081122334455',
     role: 'admin',
-    // Hash bcrypt untuk 'admin123'
-    passwordHash: '$2a$10$wE86.0F.82aD6s9aGgJ3..5gLd8aX6M1o3l1qW8/aY2gO8zO8i1S6',
+    plainPassword: 'admin123',
   },
   {
-    id: 'user-joko',
+    id: 'user-pkl-1',
     name: 'Pak Joko Santoso',
     email: 'joko@gmail.com',
     phone: '081278912345',
     role: 'pedagang',
     vendorId: 'PKL-001',
-    // Hash bcrypt untuk 'password123'
-    passwordHash: '$2a$10$V8J105iRzL.V10.zQ8X6m.6K7v9s2k4M0l9o1P3q4R5s6T7u8V9w0',
+    plainPassword: 'password123',
+  },
+  {
+    id: 'user-pkl-2',
+    name: 'Ibu Siti Rahmawati',
+    email: 'siti@gmail.com',
+    phone: '085376543210',
+    role: 'pedagang',
+    vendorId: 'PKL-002',
+    plainPassword: 'password123',
+  },
+  {
+    id: 'user-pkl-3',
+    name: 'Ahmad Faisal',
+    email: 'faisal@gmail.com',
+    phone: '082199887766',
+    role: 'pedagang',
+    vendorId: 'PKL-003',
+    plainPassword: 'password123',
+  },
+  {
+    id: 'user-pkl-4',
+    name: 'Bambang Supriyanto',
+    email: 'bambang@gmail.com',
+    phone: '081366554433',
+    role: 'pedagang',
+    vendorId: 'PKL-004',
+    plainPassword: 'password123',
+  },
+  {
+    id: 'user-pkl-5',
+    name: 'Iskandar Muda',
+    email: 'iskandar@gmail.com',
+    phone: '085211223344',
+    role: 'pedagang',
+    vendorId: 'PKL-005',
+    plainPassword: 'password123',
+  },
+  {
+    id: 'user-pkl-6',
+    name: 'Dedi Kurniawan',
+    email: 'dedi@gmail.com',
+    phone: '089612345678',
+    role: 'pedagang',
+    vendorId: 'PKL-006',
+    plainPassword: 'password123',
+  },
+  {
+    id: 'user-pkl-7',
+    name: 'Hendra Gunawan',
+    email: 'hendra@gmail.com',
+    phone: '087799001122',
+    role: 'pedagang',
+    vendorId: 'PKL-007',
+    plainPassword: 'password123',
+  },
+  {
+    id: 'user-pkl-8',
+    name: 'Ibu Ratna Juwita',
+    email: 'ratna@gmail.com',
+    phone: '081298765432',
+    role: 'pedagang',
+    vendorId: 'PKL-008',
+    plainPassword: 'password123',
   },
 ];
 
+let cachedDefaultAccounts: StoredUserAccount[] | null = null;
+
+function buildDefaultAccounts(): StoredUserAccount[] {
+  if (cachedDefaultAccounts) return cachedDefaultAccounts;
+
+  const adminHash = bcrypt.hashSync('admin123', 8);
+  const vendorHash = bcrypt.hashSync('password123', 8);
+
+  cachedDefaultAccounts = DEFAULT_ACCOUNT_SEEDS.map((seed) => ({
+    id: seed.id,
+    name: seed.name,
+    email: seed.email,
+    phone: seed.phone,
+    role: seed.role,
+    vendorId: seed.vendorId,
+    passwordHash: seed.role === 'admin' ? adminHash : vendorHash,
+  }));
+
+  return cachedDefaultAccounts;
+}
+
 function getLocalUsers(): StoredUserAccount[] {
-  if (typeof window === 'undefined') return DEFAULT_ACCOUNTS;
+  const defaults = buildDefaultAccounts();
+  if (typeof window === 'undefined') return defaults;
+
   const raw = localStorage.getItem(LOCAL_USERS_KEY);
   if (!raw) {
-    // Generate valid hashes once and persist
-    const seeded = [
-      {
-        id: 'admin-1',
-        name: 'Petugas Administrator Pemkot',
-        email: 'admin@bandarlampungkota.go.id',
-        phone: '08117210001',
-        role: 'admin' as Role,
-        passwordHash: bcrypt.hashSync('admin123', 8),
-      },
-      {
-        id: 'user-joko',
-        name: 'Pak Joko Santoso',
-        email: 'joko@gmail.com',
-        phone: '081278912345',
-        role: 'pedagang' as Role,
-        vendorId: 'PKL-001',
-        passwordHash: bcrypt.hashSync('password123', 8),
-      },
-    ];
-    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(seeded));
-    return seeded;
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(defaults));
+    return defaults;
   }
+
   try {
-    return JSON.parse(raw);
+    const parsed: StoredUserAccount[] = JSON.parse(raw);
+    const existingEmails = new Set(
+      parsed.map((u) => (u.email ? u.email.toLowerCase() : '')).filter(Boolean)
+    );
+
+    const missingDefaults = defaults.filter(
+      (def) => !existingEmails.has(def.email.toLowerCase())
+    );
+
+    if (missingDefaults.length > 0) {
+      const merged = [...parsed, ...missingDefaults];
+      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(merged));
+      return merged;
+    }
+
+    return parsed;
   } catch {
-    return DEFAULT_ACCOUNTS;
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(defaults));
+    return defaults;
   }
 }
 

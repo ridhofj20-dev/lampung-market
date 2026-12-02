@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useRouter } from '@/lib/router';
 import { 
   Store, 
@@ -10,7 +10,8 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { HeaderBranding } from './HeaderBranding';
-import { logoutUser } from '@/lib/store';
+import { getCurrentUser, getStoredVendors, logoutUser } from '@/lib/store';
+import { fetchMyVendorApi } from '@/lib/api';
 
 interface PedagangSidebarProps {
   onClose?: () => void;
@@ -18,6 +19,31 @@ interface PedagangSidebarProps {
 
 export const PedagangSidebar: React.FC<PedagangSidebarProps> = ({ onClose }) => {
   const { path, navigate } = useRouter();
+  const currentUser = getCurrentUser();
+  const initialVendors = getStoredVendors();
+  const matchedInitial = initialVendors.find(
+    (v) =>
+      (currentUser?.vendorId && v.id === currentUser.vendorId) ||
+      (currentUser?.id && v.userId === currentUser.id)
+  );
+
+  const [businessName, setBusinessName] = useState(
+    matchedInitial?.businessName || currentUser?.name || 'Lapak Usaha PKL'
+  );
+  const [district, setDistrict] = useState(
+    matchedInitial?.district || 'Kota Bandar Lampung'
+  );
+
+  useEffect(() => {
+    fetchMyVendorApi()
+      .then((vendor) => {
+        if (vendor) {
+          setBusinessName(vendor.businessName);
+          setDistrict(vendor.district);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleLogout = () => {
     logoutUser();
@@ -44,11 +70,11 @@ export const PedagangSidebar: React.FC<PedagangSidebarProps> = ({ onClose }) => 
           Lapak Terdaftar
         </div>
         <div className="text-sm font-bold text-text-primary truncate">
-          Soto Betawi Bang Joko
+          {businessName}
         </div>
         <div className="text-[11px] text-text-muted flex items-center gap-1 mt-0.5">
-          <MapPin className="w-3 h-3 text-primary" />
-          Tanjung Karang Pusat
+          <MapPin className="w-3 h-3 text-primary flex-shrink-0" />
+          <span className="truncate">{district}</span>
         </div>
       </div>
 
