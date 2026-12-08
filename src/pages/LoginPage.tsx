@@ -112,21 +112,33 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
+    <div className="relative min-h-screen bg-slate-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 overflow-hidden">
+      {/* Background Tugu Gajah (sama dengan Beranda) dengan efek clean blur */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 blur-[6px]"
+        style={{ backgroundImage: "url('/images/background-tugu-gajah-umkm-bandar-lampung.png')" }}
+        aria-hidden="true"
+      />
+      {/* Overlay clean lembut agar kartu login tetap fokus & teks terbaca jelas */}
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/40 to-slate-950/70 backdrop-blur-[2px] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md text-center px-4">
         <div className="inline-block mb-4">
-          <HeaderBranding />
+          <HeaderBranding variant="dark" />
         </div>
-        <h2 className="text-2xl font-bold tracking-tight text-text-primary">
+        <h2 className="text-2xl font-bold tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
           Masuk ke LAMPUNG MARKET
         </h2>
-        <p className="mt-1 text-xs text-text-muted">
+        <p className="mt-1 text-xs text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
           Pusat integrasi pendataan dan pemetaan PKL Kota Bandar Lampung
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="bg-white py-8 px-6 shadow-card rounded-2xl border border-border-subtle sm:px-10 space-y-6">
+      <div className="relative z-10 mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
+        <div className="bg-white/95 backdrop-blur-md py-8 px-6 shadow-2xl rounded-2xl border border-white/80 sm:px-10 space-y-6">
           {/* Tab Pemilihan Peran */}
           <div className="flex rounded-xl bg-surface-container-low border border-border-subtle p-1">
             <button
