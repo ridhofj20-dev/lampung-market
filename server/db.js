@@ -223,6 +223,56 @@ export async function initDatabase() {
         status: 'terverifikasi', is_public: 1, notes: null, submitted_at: '2026-11-19T10:00:00Z',
         verified_at: '2026-11-20T11:15:00Z', verified_by: 'Admin Dinas Koperasi & UMKM',
       },
+      {
+        id: 'PKL-009', user_id: 'user-pkl-9', nik: '1871101506870002', owner_name: 'Eko Prasetyo',
+        phone: '081271109009', business_name: 'Bakso & Mie Ayam Mas Eko Rajabasa', category: 'Kuliner & Makanan Berat',
+        description: 'Bakso urat sapi asli kuah kaldu gurih dan mie ayam pangsit rebus hangat favorit warga dan mahasiswa kawasan Rajabasa.',
+        operating_hours: '10:00 - 21:00 WIB', address: 'Jl. Indra Bangsawan No. 27 (Kawasan Terminal Rajabasa)',
+        district: 'Rajabasa', sub_district: 'Rajabasa', latitude: -5.3656, longitude: 105.2298,
+        photo_url: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80',
+        status: 'terverifikasi', is_public: 1, notes: null, submitted_at: '2026-12-01T09:30:00Z',
+        verified_at: '2026-12-02T10:15:00Z', verified_by: 'Admin Dinas Koperasi & UMKM',
+      },
+      {
+        id: 'PKL-010', user_id: 'user-pkl-10', nik: '1871112409930004', owner_name: 'Rina Kusumawati',
+        phone: '085271109010', business_name: 'Es Teh & Kopi Susu Ryacudu', category: 'Minuman & Kopi',
+        description: 'Racikan es teh melati jumbo, es kopi susu gula aren robusta Lampung, dan matcha dingin segar di jalur utama Way Dadi.',
+        operating_hours: '09:00 - 21:30 WIB', address: 'Jl. Mayjen H. M. Ryacudu No. 18 (Koridor Utama Sukarame)',
+        district: 'Sukarame', sub_district: 'Way Dadi', latitude: -5.3697, longitude: 105.2970,
+        photo_url: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80',
+        status: 'terverifikasi', is_public: 1, notes: null, submitted_at: '2026-12-02T11:00:00Z',
+        verified_at: '2026-12-03T09:40:00Z', verified_by: 'Admin Dinas Koperasi & UMKM',
+      },
+      {
+        id: 'PKL-011', user_id: 'user-pkl-11', nik: '1871030811840006', owner_name: 'Ibu Ningsih Wulandari',
+        phone: '082171109011', business_name: 'Pempek & Tekwan Ikan Tenggiri Ibu Ningsih', category: 'Kuliner & Makanan Berat',
+        description: 'Pempek kapal selam, lenjer, adaan, dan tekwan ikan tenggiri segar dengan cuko gula batok pedas manis khas pesisir Teluk Betung.',
+        operating_hours: '08:30 - 20:00 WIB', address: 'Jl. Laksamana Malahayati No. 52, Teluk Betung',
+        district: 'Teluk Betung Selatan', sub_district: 'Teluk Betung', latitude: -5.4495, longitude: 105.2641,
+        photo_url: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=600&q=80',
+        status: 'terverifikasi', is_public: 1, notes: null, submitted_at: '2026-12-03T08:45:00Z',
+        verified_at: '2026-12-04T11:00:00Z', verified_by: 'Admin Dinas Koperasi & UMKM',
+      },
+      {
+        id: 'PKL-012', user_id: 'user-pkl-12', nik: '1871041905790001', owner_name: 'Haji Mulyadi',
+        phone: '081371109012', business_name: 'Nasi Uduk & Lontong Sayur Pasar Panjang', category: 'Kuliner & Makanan Berat',
+        description: 'Sarapan pagi nasi uduk gurih santan, lontong sayur labu siam, rendang telur, dan gorengan hangat di kawasan Pasar Panjang.',
+        operating_hours: '06:00 - 14:00 WIB', address: 'Jl. Yos Sudarso No. 104 (Kawasan Pasar Panjang)',
+        district: 'Panjang', sub_district: 'Panjang Utara', latitude: -5.4721, longitude: 105.3230,
+        photo_url: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80',
+        status: 'terverifikasi', is_public: 1, notes: null, submitted_at: '2026-12-04T07:20:00Z',
+        verified_at: '2026-12-05T09:10:00Z', verified_by: 'Admin Dinas Koperasi & UMKM',
+      },
+      {
+        id: 'PKL-013', user_id: 'user-pkl-13', nik: '1871130203910003', owner_name: 'Asep Saepudin',
+        phone: '085771109013', business_name: 'Batagor & Siomay Bandung Kang Asep', category: 'Jajanan & Camilan',
+        description: 'Batagor ikan tenggiri renyah dan siomay kukus komplet (tahu, kentang, kol, telur) disiram bumbu kacang kental dan perasan jeruk limau.',
+        operating_hours: '11:00 - 21:00 WIB', address: 'Jl. Untung Suropati No. 39, Sepang Jaya',
+        district: 'Labuhan Ratu', sub_district: 'Sepang Jaya', latitude: -5.3710, longitude: 105.2548,
+        photo_url: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80',
+        status: 'terverifikasi', is_public: 1, notes: null, submitted_at: '2026-12-05T13:15:00Z',
+        verified_at: '2026-12-06T10:30:00Z', verified_by: 'Admin Dinas Koperasi & UMKM',
+      },
     ];
 
     for (const v of initialVendors) {
@@ -258,6 +308,11 @@ export async function initDatabase() {
       { id: 'user-pkl-6', name: 'Dedi Kurniawan', email: 'dedi@gmail.com', phone: '089612345678', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-006' },
       { id: 'user-pkl-7', name: 'Hendra Gunawan', email: 'hendra@gmail.com', phone: '087799001122', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-007' },
       { id: 'user-pkl-8', name: 'Ibu Ratna Juwita', email: 'ratna@gmail.com', phone: '081298765432', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-008' },
+      { id: 'user-pkl-9', name: 'Eko Prasetyo', email: 'eko.rajabasa@gmail.com', phone: '081271109009', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-009' },
+      { id: 'user-pkl-10', name: 'Rina Kusumawati', email: 'rina.sukarame@gmail.com', phone: '085271109010', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-010' },
+      { id: 'user-pkl-11', name: 'Ibu Ningsih Wulandari', email: 'ningsih.tbs@gmail.com', phone: '082171109011', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-011' },
+      { id: 'user-pkl-12', name: 'Haji Mulyadi', email: 'mulyadi.panjang@gmail.com', phone: '081371109012', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-012' },
+      { id: 'user-pkl-13', name: 'Asep Saepudin', email: 'asep.labuhanratu@gmail.com', phone: '085771109013', password_hash: vendorHash, role: 'pedagang', vendor_id: 'PKL-013' },
     ];
 
     for (const u of initialUsers) {

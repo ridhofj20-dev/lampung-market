@@ -15,7 +15,15 @@ export function getStoredVendors(): Vendor[] {
     return INITIAL_VENDORS;
   }
   try {
-    return JSON.parse(data);
+    const parsed: Vendor[] = JSON.parse(data);
+    const existingIds = new Set(parsed.map((v) => v.id));
+    const missingSeeds = INITIAL_VENDORS.filter((seed) => !existingIds.has(seed.id));
+    if (missingSeeds.length > 0) {
+      const merged = [...parsed, ...missingSeeds];
+      localStorage.setItem(VENDORS_STORAGE_KEY, JSON.stringify(merged));
+      return merged;
+    }
+    return parsed;
   } catch (e) {
     return INITIAL_VENDORS;
   }

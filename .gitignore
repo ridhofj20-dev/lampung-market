@@ -7,4 +7,5 @@ server/database.sqlite*
 tsconfig.tsbuildinfo
 public/images/background-tugu-gajah-umkm-bandar-lampung.png.png
 dev-runner.js
+demo-video/
 
