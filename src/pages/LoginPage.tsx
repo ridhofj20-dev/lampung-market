@@ -116,7 +116,7 @@ export const LoginPage: React.FC = () => {
       {/* Background Tugu Gajah (sama dengan Beranda) dengan efek clean blur */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 blur-[6px]"
-        style={{ backgroundImage: "url('/images/background-tugu-gajah-umkm-bandar-lampung.png')" }}
+        style={{ backgroundImage: "url('/images/background-tugu-gajah-umkm-bandar-lampung.webp')" }}
         aria-hidden="true"
       />
       {/* Overlay clean lembut agar kartu login tetap fokus & teks terbaca jelas */}

@@ -19,6 +19,9 @@ export const HeaderBranding: React.FC<HeaderBrandingProps> = ({
         <img
           src="/images/logo-pemkot-bandar-lampung.jpg"
           alt="Logo Resmi Pemerintah Kota Bandar Lampung"
+          width={27}
+          height={32}
+          decoding="async"
           className="h-7 sm:h-8 w-auto max-w-[32px] object-contain"
           loading="eager"
         />
@@ -26,6 +29,9 @@ export const HeaderBranding: React.FC<HeaderBrandingProps> = ({
         <img
           src="/images/logo-universitas-teknokrat-indonesia.png"
           alt="Logo Resmi Universitas Teknokrat Indonesia"
+          width={32}
+          height={32}
+          decoding="async"
           className="h-7 sm:h-8 w-auto max-w-[32px] object-contain"
           loading="eager"
         />

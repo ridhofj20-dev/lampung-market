@@ -45,10 +45,16 @@ export const HomePage: React.FC = () => {
       <main className="flex-1 w-full max-w-full overflow-x-hidden">
         {/* HERO SECTION DENGAN GAMBAR BACKGROUND UMKM BANDAR LAMPUNG */}
         <section className="relative overflow-hidden bg-slate-950 text-white min-h-[480px] lg:min-h-[540px] flex flex-col justify-between pt-8 sm:pt-12 pb-8 border-b border-border-subtle w-full max-w-full">
-          {/* Gambar Background UMKM Bandar Lampung */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat w-full h-full"
-            style={{ backgroundImage: "url('/images/background-tugu-gajah-umkm-bandar-lampung.png')" }}
+          {/* Gambar Background UMKM Bandar Lampung (WebP Teroptimasi untuk LCP Cepat) */}
+          <img
+            src="/images/background-tugu-gajah-umkm-bandar-lampung.webp"
+            alt=""
+            aria-hidden="true"
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
           />
 
           {/* Overlay Vignette Halus agar Foto Tetap Terlihat Penuh dan Teks Terbaca Jelas */}
@@ -170,6 +176,10 @@ export const HomePage: React.FC = () => {
                     <img
                       src={vendor.photoUrl}
                       alt={vendor.businessName}
+                      loading="lazy"
+                      decoding="async"
+                      width={400}
+                      height={260}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-2.5 left-2.5">
